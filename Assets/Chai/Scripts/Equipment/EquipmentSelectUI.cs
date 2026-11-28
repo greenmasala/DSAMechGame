@@ -34,27 +34,10 @@ public class EquipmentSelectUI : MonoBehaviour
         {
             StartCoroutine(ButtonPopup());
         });
-        //foreach (var button in Buttons)
-        //{
-        //    TextMeshProUGUI[] texts = button.GetComponentsInChildren<TextMeshProUGUI>();
-        //    foreach (var text in texts)
-        //    {
-        //        text.enabled = text.GetComponentInParent<Button>().interactable;
-        //    }
-        //}
     }
 
     IEnumerator ButtonPopup()
     {
-        //tween.Join(BGImage.DOShakeAnchorPos(0.5f, 25f, 20));
-
-        //foreach (var button in Buttons)
-        //{
-        //    RectTransform rect = button.GetComponent<RectTransform>();
-
-        //    rect.anchoredPosition += new Vector2(0, -1000);
-        //}
-
         foreach (var button in Buttons)
         {
             RectTransform rect = button.GetComponent<RectTransform>();

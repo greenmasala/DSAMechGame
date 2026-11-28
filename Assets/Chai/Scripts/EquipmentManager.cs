@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -14,6 +16,12 @@ public class EquipmentManager : MonoBehaviour
     public Player Player;
     public GameObject EquipmentSelectUI;
     public GameObject SlotSelectUI;
+
+    public Image SelectedEquipmentIcon;
+    public TextMeshProUGUI SelectedEquipmentName;
+
+    public Image[] SlotImages;
+    public TextMeshProUGUI[] SlotNames;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -37,14 +45,7 @@ public class EquipmentManager : MonoBehaviour
 
         foreach (var item in EquipmentList)
         {
-            if (!EquippedEquipment.Contains(item.GetComponent<Equipment>()))
-            {
-                availablePool.Add(item);
-            }
-            else
-            {
-                Debug.Log($"{item} already equipped");
-            }
+            availablePool.Add(item);
         }
 
         for (int i = 0; i < EquipmentButtons.Length; i++)
@@ -69,6 +70,7 @@ public class EquipmentManager : MonoBehaviour
 
     public void ShowSlotSelect()
     {
+        SetSelectedEquipment();
         SlotSelectUI.SetActive(!SlotSelectUI.activeInHierarchy);
     }
 
@@ -93,5 +95,17 @@ public class EquipmentManager : MonoBehaviour
         ShowSlotSelect();
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    public void SetSelectedEquipment()
+    {
+        SelectedEquipmentIcon.sprite = selectedEquipment.GetComponent<Equipment>().Icon;
+        SelectedEquipmentName.text = selectedEquipment.GetComponent<Equipment>().Name;
+
+        for (int i = 0; i < EquippedEquipment.Length; i++)
+        {
+            SlotImages[i].sprite = EquippedEquipment[i].Icon;
+            SlotNames[i].text = EquippedEquipment[i].Name;
+        }
     }
 }
