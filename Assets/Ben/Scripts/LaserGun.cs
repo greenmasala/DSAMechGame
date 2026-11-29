@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
@@ -39,6 +40,8 @@ public class LaserGun : GunEquipment
 
         stamina.UpdateStamina(EnergyCost);
         nextFireTime = Time.time + FireRate;
+        if (MuzzleFlash != null && GunModel != null)
+            Recoil();
         Shoot(player);
     }
 
@@ -79,7 +82,13 @@ public class LaserGun : GunEquipment
         Beam.SetPosition(0, start);
         Beam.SetPosition(1, end);
         Beam.enabled = true;
+        Beam.startWidth = 2f;
         yield return new WaitForSeconds(BeamDuration);
-        Beam.enabled = false;
+        DOTween.To(() => Beam.startWidth, x => 
+        {
+            Beam.startWidth = x; 
+            Beam.endWidth = x;
+        }, 0f, .2f).From(2f);
+        //Beam.enabled = false;
     }
 }

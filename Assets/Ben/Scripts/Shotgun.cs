@@ -71,8 +71,11 @@ public class Shotgun : GunEquipment
             }
             return null;
         }
+        else
+        {
+            ShowTrail(ShootPoint.position + dir * Range, Vector3.zero, false);
+        }
 
-        ShowTrail(ShootPoint.position + dir * Range, Vector3.zero, false);
         return null;
     }
 
@@ -81,7 +84,8 @@ public class Shotgun : GunEquipment
         if (Trail == null) return;
         if (madeImpact && ImpactVFX == null) madeImpact = false;
 
-        StartCoroutine(SpawnTrail(ShootPoint.position, endPoint, normal, madeImpact));
+        TrailRenderer trail = Instantiate(Trail, ShootPoint.position, Quaternion.identity);
+        StartCoroutine(SpawnTrail(trail, endPoint, normal, madeImpact));
     }
 
     void Log(string message)
