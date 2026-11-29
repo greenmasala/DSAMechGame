@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameState initialState = GameState.TitleScreen;
     [SerializeField] private MapGenerator mapGenerator;
     [SerializeField] private int objectiveToDestroy = 10;
+    public int ObjectivesDestroyed = 0;
 
     [SerializeField] private string titleSceneName = "TitleScreen";
     [SerializeField] private string gameSceneName = "Player in Terrain Demo";
@@ -34,6 +35,7 @@ public class GameManager : MonoBehaviour
         if (CurrentGameState != GameState.Playing) return;
 
         objectivesLeft--;
+        ObjectivesDestroyed++;
         if (objectivesLeft <= 0)
         {
             Debug.Log($"{objectiveToDestroy} objectives destroyed! Game Over!");

@@ -474,17 +474,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8295aae87d1876b4ab58cdb98afe23f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentManager
---- !u!114 &969942403 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7254267708030958508, guid: ec4a1779fdb70e846bda9a5729989f5e, type: 3}
-  m_PrefabInstance: {fileID: 550432167}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09f3e9603fcbb754fa8f3fc11ecaa5e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ArtilleryGun
 --- !u!4 &981454428 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2959966754619729929, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
@@ -935,6 +924,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 581f2bd0b9ad26943b7c4485c4aa4084, type: 3}
+--- !u!114 &1935255338 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4789433771170114066, guid: ec4a1779fdb70e846bda9a5729989f5e, type: 3}
+  m_PrefabInstance: {fileID: 550432167}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5e77e7a62885f64585b06236392e84a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LaserGun
 --- !u!114 &1998472622 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6530320939974063022, guid: 55aa5dc4b5c6d3e4cad13a68ea1dbfe6, type: 3}
@@ -959,6 +959,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2153738095061112745}
     - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
+      propertyPath: Slots.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
       propertyPath: 'Slots.Array.data[0]'
       value: 
       objectReference: {fileID: 1024196779}
@@ -969,7 +973,7 @@ PrefabInstance:
     - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
       propertyPath: 'Weapons.Array.data[0]'
       value: 
-      objectReference: {fileID: 969942403}
+      objectReference: {fileID: 1935255338}
     - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
       propertyPath: 'Weapons.Array.data[1]'
       value: 

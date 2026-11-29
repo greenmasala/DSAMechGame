@@ -146,7 +146,7 @@ MonoBehaviour:
   GunModel: {fileID: 8843221022471887631}
   MuzzleFlash: {fileID: 2499060114254374774}
   Damage: 80
-  FireRate: 0.35
+  FireRate: 0
   Range: 100
   Power: 0
   CanShoot: 0

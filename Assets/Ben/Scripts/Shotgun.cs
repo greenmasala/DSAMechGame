@@ -26,11 +26,9 @@ public class Shotgun : GunEquipment
             return;
         }
 
+        Recoil();
         Ammo--;
         nextFireTime = Time.time + FireRate;
-
-        if (MuzzleFlash != null && GunModel != null)
-            Recoil();
 
         int hits = 0;
         string lastHit = "";

@@ -94,7 +94,7 @@ MonoBehaviour:
   CanShoot: 0
   Trail: {fileID: 3032061375972148744, guid: 29e5815e75aa2da48ade1180104d1158, type: 3}
   ImpactVFX: {fileID: 100002, guid: 56bfc2f4b4a0c534c8ef3d0fd1124c44, type: 3}
-  RecoilAmount: 3.7
+  RecoilAmount: -1
 --- !u!1001 &7211778132951931229
 PrefabInstance:
   m_ObjectHideFlags: 0

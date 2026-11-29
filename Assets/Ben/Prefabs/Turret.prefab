@@ -60,7 +60,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 14
   m_CollisionDetection: 0
 --- !u!65 &8368188818824159174
 BoxCollider:
@@ -102,7 +102,6 @@ MonoBehaviour:
   attackingRange: 0
   damage: 35
   DeadVFX: {fileID: 100008, guid: 1dbc518224e49f34095aab42fe05751a, type: 3}
-  explodeDistance: 6
   fireRadius: 40
   fireRate: 0.4
   bulletPrefab: {fileID: 561836217817470616, guid: 2bb6fdd38a6dd114f9440d9a4dfb3fd3, type: 3}

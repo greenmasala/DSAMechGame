@@ -66,7 +66,7 @@ public class UIController : MonoBehaviour
         UpdateHealth();
         UpdateEnergy();
         UpdateAmmo();
-        //UpdateObjective();
+        UpdateObjective();
         UpdateColors();
     }
 
@@ -148,13 +148,14 @@ public class UIController : MonoBehaviour
         rightAmmo.text = player.Weapons[1].Ammo.ToString().PadLeft(3, '0');
     }
 
-    //void UpdateObjective()
-    //{
-    //    objectiveText.text = objectiveDone + "/" + objectiveTotal;
-    //}
+    void UpdateObjective()
+    {
+        AddObjective();
+        objectiveText.text = objectiveDone + "/" + objectiveTotal;
+    }
 
-    //public void AddObjective()
-    //{
-    //    objectiveDone = Mathf.Min(objectiveDone + 1, objectiveTotal);
-    //}
+    void AddObjective()
+    {
+        objectiveDone = GameManager.Instance.ObjectivesDestroyed;
+    }
 }
