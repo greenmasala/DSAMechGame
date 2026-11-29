@@ -99,8 +99,6 @@ public class GameManager : MonoBehaviour
     [Button]
     private async UniTaskVoid TitleScreen()
     {
-        if (CurrentGameState == GameState.TitleScreen) return;
-
         if (SceneManager.GetActiveScene().name != titleSceneName)
         {
             await SceneManager.LoadSceneAsync(titleSceneName);
