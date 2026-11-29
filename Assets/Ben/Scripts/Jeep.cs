@@ -139,7 +139,7 @@ public class Jeep : Enemy
 
         if (fuseTimer <= 0f)
         {
-            JeepExplode();
+            Explode();
             return;
         }
 
@@ -166,7 +166,7 @@ public class Jeep : Enemy
         }
     }
 
-    private void JeepExplode()
+    private void Explode()
     {
         if (state == State.Exploded) return; // only explode once (matters for chain reactions)
         state = State.Exploded;
@@ -193,7 +193,7 @@ public class Jeep : Enemy
     // Shot to death -> blow up instead of just disappearing.
     protected override void OnDead()
     {
-        JeepExplode();
+        Explode();
     }
 
     private float FlatDistanceToPlayer()
@@ -201,6 +201,15 @@ public class Jeep : Enemy
         Vector3 diff = player.transform.position - transform.position;
         diff.y = 0f;
         return diff.magnitude;
+    }
+
+    // Scene view helpers: yellow = arm distance, red = blast radius.
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, attackingRange);
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, explodeDistance);
     }
 
     protected override void OnUnloaded()
@@ -213,14 +222,5 @@ public class Jeep : Enemy
     {
         base.OnLoaded();
         rb.isKinematic = false;
-    }
-
-    // Scene view helpers: yellow = arm distance, red = blast radius.
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, attackingRange);
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, explodeDistance);
     }
 }

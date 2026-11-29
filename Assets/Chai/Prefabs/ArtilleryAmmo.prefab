@@ -105,10 +105,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebc70b1ac3308b347b1d258955ef4f56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArtilleryAmmo
-  speed: 100
-  lifetime: 4
-  ImpactVFX: {fileID: 100010, guid: e0609132424a24844b1d53ad3d704fd9, type: 3}
   Damage: 25
+  ImpactVFX: {fileID: 100010, guid: e0609132424a24844b1d53ad3d704fd9, type: 3}
 --- !u!135 &5447274039892382156
 SphereCollider:
   m_ObjectHideFlags: 0

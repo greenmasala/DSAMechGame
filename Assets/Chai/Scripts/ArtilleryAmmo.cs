@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.UIElements;
 
-public class ArtilleryAmmo : Bullet
+public class ArtilleryAmmo : Ammo
 {
     float radius = 5;
     bool hasExploded = false;

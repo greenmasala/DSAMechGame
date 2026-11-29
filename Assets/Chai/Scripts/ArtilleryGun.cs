@@ -22,7 +22,7 @@ public class ArtilleryGun : GunEquipment
         CanShoot = false;
         var ammoObj = Instantiate(AmmoObj, ShootPoint.position, ShootPoint.rotation);
         ammoObj.GetComponent<ArtilleryAmmo>().Damage = Damage;
-        //ammoObj.GetComponent<Rigidbody>().linearVelocity = ShootPoint.transform.up * Power;
+        ammoObj.GetComponent<Rigidbody>().linearVelocity = ShootPoint.transform.up * Power;
 
         yield return new WaitForSeconds(1.5f);
 

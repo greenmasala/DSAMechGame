@@ -150,7 +150,6 @@ public class Tank : RangedEnemy
     // Bullets go where the gunner is aiming, not straight at the player. That's what makes the lag matter.
     protected override Vector3 AimPoint()
     {
-        PlayMuzzleVFX();
         return aimTarget;
     }
 
