@@ -6,11 +6,22 @@ using UnityEngine.InputSystem;
 
 public class Player : Entity
 {
+    public Transform[] Slots;
     public Equipment[] Weapons;
     public TextMeshProUGUI[] EquipmentAmmo;
     public TextMeshProUGUI HealthText;
 
+    // [Ben] Chai, my ShieldEquipment sets this (0.75 = take 25% damage) while the shield is held up
+    [HideInInspector] public float DamageReduction;
     private bool isDisabledInput;
+
+    public override void TakeDamage(float damage)
+    {
+        if (DamageReduction > 0f)
+            Debug.Log($"[Shield] Blocked {damage * DamageReduction:F0} of {damage:F0} damage");
+
+        base.TakeDamage(damage * (1f - DamageReduction));
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -112,8 +123,11 @@ public class Player : Entity
         else if (Weapons[index].IsUsing)
         {
             Weapons[index].IsUsing = false;
-        
-            Weapons[index].gameObject.GetComponent<GunEquipment>().MuzzleFlashController(false);
+
+            // [Ben] Chai, my ShieldEquipment isn't a GunEquipment, so GetComponent returned null here
+            // and threw on release. Only guns get the muzzle flash call now.
+            if (Weapons[index] is GunEquipment gun)
+                gun.MuzzleFlashController(false);
         }
     }
 

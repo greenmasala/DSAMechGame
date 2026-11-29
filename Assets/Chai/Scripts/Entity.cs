@@ -23,7 +23,7 @@ public class Entity : MonoBehaviour
         EntityManager.Instance.Register(this);
     }
 
-    public void TakeDamage(float damage)
+    public virtual void TakeDamage(float damage)
     {
         if (!isActive) return;
 

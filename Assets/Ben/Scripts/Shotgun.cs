@@ -84,8 +84,8 @@ public class Shotgun : GunEquipment
         if (Trail == null) return;
         if (madeImpact && ImpactVFX == null) madeImpact = false;
 
-        TrailRenderer trail = Instantiate(Trail, ShootPoint.position, Quaternion.identity);
-        StartCoroutine(SpawnTrail(trail, endPoint, normal, madeImpact));
+        //TrailRenderer trail = Instantiate(Trail, ShootPoint.position, Quaternion.identity);
+        StartCoroutine(SpawnTrail(ShootPoint.position, endPoint, normal, madeImpact));
     }
 
     void Log(string message)
