@@ -13,13 +13,11 @@ public class StructureManager : MonoBehaviour
     private void OnEnable()
     {
         MapGenerator.OnChunksFirstGenerated += Populate;
-        Debug.Log("Sub");
     }
 
     private void OnDisable()
     {
         MapGenerator.OnChunksFirstGenerated -= Populate;
-        Debug.Log("UnSub");
     }
 
     public virtual void Populate(HashSet<int2> chunks)
