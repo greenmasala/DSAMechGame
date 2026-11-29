@@ -11,6 +11,8 @@ public class Player : Entity
     public TextMeshProUGUI[] EquipmentAmmo;
     public TextMeshProUGUI HealthText;
 
+    public float CurrentHealth => hp;
+
     // [Ben] Chai, my ShieldEquipment sets this (0.75 = take 25% damage) while the shield is held up
     [HideInInspector] public float DamageReduction;
 
