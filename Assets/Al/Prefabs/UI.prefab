@@ -2642,6 +2642,7 @@ GameObject:
   - component: {fileID: 690358707091988048}
   - component: {fileID: 4922375330045787660}
   - component: {fileID: 5373602905916553731}
+  - component: {fileID: 1135997111506507066}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -2737,6 +2738,42 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &1135997111506507066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8952449295233370332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b326b85793cd2147bbc73ed966aaff8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIController
+  player: {fileID: 0}
+  stamina: {fileID: 0}
+  healthFill: {fileID: 1502894479711329010}
+  healthDamage: {fileID: 5169138655520761749}
+  healthNumber: {fileID: 1533471220481321243}
+  maxHealth: 1000
+  healthFullFill: 0.8
+  energyFill: {fileID: 5855456463405497711}
+  energyNumber: {fileID: 2527681096724429848}
+  energyFullFill: 0.75
+  energySpeed: 3
+  barDownSpeed: 0.15
+  barUpSpeed: 0.5
+  leftAmmo: {fileID: 1860047064480044180}
+  rightAmmo: {fileID: 7163903091522771350}
+  objectiveText: {fileID: 5934709270716155945}
+  objectiveDone: 0
+  objectiveTotal: 10
+  healthBarColor: {r: 0.2, g: 1, b: 0, a: 1}
+  energyBarColor: {r: 0.2, g: 1, b: 0, a: 1}
+  healthTextColor: {r: 1, g: 0, b: 0, a: 1}
+  energyTextColor: {r: 1, g: 0, b: 0, a: 1}
+  ammoTextColor: {r: 1, g: 0, b: 0, a: 1}
+  objectiveTextColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1 &8985426505216607892
 GameObject:
   m_ObjectHideFlags: 0
