@@ -80,7 +80,8 @@ public class GunEquipment : Equipment
             {
                 if (InputType == EquipmentInputType.Click || InputType == EquipmentInputType.Release)
                 {
-                    Instantiate(MuzzleFlash, ShootPoint.position, Quaternion.identity);
+                    PlayMuzzleVFX();
+                    //Instantiate(MuzzleFlash, ShootPoint.position, Quaternion.identity);
                 }
                 else
                 {
@@ -136,5 +137,15 @@ public class GunEquipment : Equipment
     {
         yield return new WaitForSeconds(delay);
         impactVFXPool.Release(vfxInstance);
+    }
+
+    protected void PlayMuzzleVFX()
+    {
+        if (MuzzleFlash != null)
+        {
+            Debug.Log("PLAYING");
+            MuzzleFlash.GetComponent<ParticleSystem>().Simulate(0.0f, true, true);
+            MuzzleFlash.GetComponent<ParticleSystem>().Play(true);
+        }
     }
 }
