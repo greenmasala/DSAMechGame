@@ -1,4 +1,5 @@
 using System;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class Entity : MonoBehaviour
@@ -59,6 +60,8 @@ public class Entity : MonoBehaviour
 
     protected virtual void LateUpdate()
     {
+        if (GameManager.CurrentGameState != GameState.Playing) return;
+
         if (MapGenerator.Instance.IsChunkLoaded(transform.position))
         {
             if (!isActive) OnLoaded();
@@ -79,5 +82,11 @@ public class Entity : MonoBehaviour
     {
         isActive = true;
         if (model != null) model.SetActive(true);
+    }
+
+    [Button("Take Damage")]
+    private void DebugTakeDamage()
+    {
+        TakeDamage(200f);
     }
 }
