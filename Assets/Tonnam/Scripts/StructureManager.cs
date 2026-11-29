@@ -12,14 +12,14 @@ public class StructureManager : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.OnGameOver += ResetPopulation;
         MapGenerator.OnChunksFirstGenerated += Populate;
+        Debug.Log("Sub");
     }
 
     private void OnDisable()
     {
-        GameManager.OnGameOver -= ResetPopulation;
         MapGenerator.OnChunksFirstGenerated -= Populate;
+        Debug.Log("UnSub");
     }
 
     public virtual void Populate(HashSet<int2> chunks)

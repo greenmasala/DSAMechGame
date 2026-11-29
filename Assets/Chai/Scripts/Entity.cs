@@ -59,6 +59,8 @@ public class Entity : MonoBehaviour
 
     protected virtual void LateUpdate()
     {
+        if (GameManager.CurrentGameState != GameState.Playing) return;
+
         if (MapGenerator.Instance.IsChunkLoaded(transform.position))
         {
             if (!isActive) OnLoaded();

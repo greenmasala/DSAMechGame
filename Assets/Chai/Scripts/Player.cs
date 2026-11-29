@@ -16,6 +16,8 @@ public class Player : Entity
         UpdateText(0);
         UpdateText(1);
         UpdateHealthText();
+
+        GameManager.Instance.OnPlayerLoaded(this);
     }
 
     // Update is called once per frame

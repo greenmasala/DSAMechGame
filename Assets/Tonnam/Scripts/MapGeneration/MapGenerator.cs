@@ -73,13 +73,33 @@ public class MapGenerator : MonoBehaviour
         }
     }
 
-    public void Initialize(int seed)
+    private void Initialize(int seed)
     {
+        UnloadAllChunks();
+
         this.seed = seed;
         UnityEngine.Random.InitState(seed);
         isInitialized = true;
         generatedChunks = new HashSet<int2>();
+        loadedChunks = new Dictionary<int2, MapChunk>();
         GenerateMap();
+        Debug.Log($"MapGenerator initialized with seed: {seed}");
+    }
+
+    public void InitializeForGame()
+    {
+        int seed = PlayerPrefs.GetInt("Seed", UnityEngine.Random.Range(0, int.MaxValue));
+        Initialize(seed);
+    }
+
+    public void InitializeForTitleScreen()
+    {
+        Initialize(1337);
+    }
+
+    public void SetReferencePoint(Transform newReferencePoint)
+    {
+        referencePoint = newReferencePoint;
     }
 
     public bool IsChunkLoaded(Vector3 worldPosition)
@@ -191,15 +211,19 @@ public class MapGenerator : MonoBehaviour
 
     private void OnDisable()
     {
-        if (loadedChunks != null)
+        UnloadAllChunks();
+    }
+
+    private void UnloadAllChunks()
+    {
+        if (loadedChunks == null) return;
+
+        foreach (var chunk in loadedChunks.Values)
         {
-            foreach (var chunk in loadedChunks.Values)
-            {
-                chunk.Dispose();
-            }
-            OnChunksUnloaded?.Invoke(loadedChunks.Keys.ToList());
-            loadedChunks.Clear();
+            chunk.Dispose();
         }
+        OnChunksUnloaded?.Invoke(loadedChunks.Keys.ToList());
+        loadedChunks.Clear();
     }
 
     private void Update()
