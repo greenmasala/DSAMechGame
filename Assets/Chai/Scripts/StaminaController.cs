@@ -14,6 +14,9 @@ public class StaminaController : MonoBehaviour
     float staminaRegenDelay = 0.5f;
     float regenTimer;
 
+    //[AL] added so ui can read it.
+    public float MaxEnergy => maxEnergy;
+
     public TextMeshProUGUI StaminaText;
 
     private void Awake()
