@@ -124,7 +124,10 @@ public class Player : Entity
         {
             Weapons[index].IsUsing = false;
         
-            Weapons[index].gameObject.GetComponent<GunEquipment>().MuzzleFlashController(false);
+            // [Ben] Chai, my ShieldEquipment isn't a GunEquipment, so GetComponent returned null here
+            // and threw on release. Only guns get the muzzle flash call now.
+            if (Weapons[index] is GunEquipment gun)
+                gun.MuzzleFlashController(false);
         }
     }
 
