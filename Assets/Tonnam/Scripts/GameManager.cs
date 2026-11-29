@@ -1,4 +1,5 @@
 using System;
+using Cysharp.Threading.Tasks;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -64,17 +65,17 @@ public class GameManager : MonoBehaviour
         switch (initialState)
         {
             case GameState.TitleScreen:
-                TitleScreen();
+                TitleScreen().Forget();
                 break;
             case GameState.Playing:
-                GameStart();
+                GameStart().Forget();
                 break;
             case GameState.GameOver:
                 GameOver();
                 break;
             default:
                 Debug.LogWarning("Invalid initial game state. Defaulting to TitleScreen.");
-                TitleScreen();
+                TitleScreen().Forget();
                 break;
         }
     }
@@ -86,24 +87,26 @@ public class GameManager : MonoBehaviour
         mapGenerator.SetReferencePoint(player.transform);
     }
 
-    public void ChangeToTitleScreen() => TitleScreen();
-    public void ChangeToGameStart()   => GameStart();
+    public void ChangeToTitleScreen() => TitleScreen().Forget();
+    public void ChangeToGameStart()   => GameStart().Forget();
     public void ChangeToGameOver()    => GameOver();
 
     [Button]
-    private void TitleScreen()
+    private async UniTaskVoid TitleScreen()
     {
         if (SceneManager.GetActiveScene().name != titleSceneName)
-            SceneManager.LoadScene(titleSceneName);
+        {
+            await SceneManager.LoadSceneAsync(titleSceneName);
+        }
 
         CurrentGameState = GameState.TitleScreen;
         OnGameStateChanged?.Invoke(CurrentGameState);
     }
 
     [Button]
-    private void GameStart()
+    private async UniTaskVoid GameStart()
     {
-        SceneManager.LoadScene(gameSceneName);
+        await SceneManager.LoadSceneAsync(gameSceneName);
 
         objectivesLeft = objectiveToDestroy;
         CurrentGameState = GameState.Playing;

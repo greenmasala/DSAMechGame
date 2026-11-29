@@ -5,8 +5,14 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Tonnam/Scene/TitleScreen.unity
+    guid: 0ac122c987190ff43ab51c2570dda5f8
+  - enabled: 1
+    path: Assets/Tonnam/Scene/Player in Terrain Demo.unity
+    guid: ceadd9ce45ba13647b29d4adce27a3fe
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

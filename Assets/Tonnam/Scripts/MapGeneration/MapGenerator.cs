@@ -254,7 +254,7 @@ public class MapGenerator : MonoBehaviour
             }
         }
 
-        Vector3 referencePosition = referencePoint.position;
+        Vector3 referencePosition = referencePoint ? referencePoint.position : Vector3.zero;
         int2 referenceChunkPosition = MapHelper.WorldToChunkPosition(referencePosition, chunkSize);
 
         int halfRenderChunks = Mathf.FloorToInt(renderChunks / 2f);
@@ -274,7 +274,7 @@ public class MapGenerator : MonoBehaviour
 
     private void UnloadChunksOutsideRenderDistance()
     {
-        Vector3 referencePosition = referencePoint.position;
+        Vector3 referencePosition = referencePoint ? referencePoint.position : Vector3.zero;
         int2 referenceChunkPosition = new int2(
             Mathf.FloorToInt(referencePosition.x / chunkSize),
             Mathf.FloorToInt(referencePosition.z / chunkSize)
