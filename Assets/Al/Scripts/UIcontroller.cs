@@ -20,6 +20,13 @@ public class UIController : MonoBehaviour
     public TMP_Text energyNumber;
     public float energyFullFill = 0.75f;
     public float energySpeed = 3f;
+
+    //energy ui flow
+    float energyShown = 1f;
+
+    public float barDownSpeed = 0.15f; 
+    public float barUpSpeed = 0.5f;
+
     //public float pulseSize = 0.03f;
     //public float pulseSpeed = 4f;
 
@@ -38,8 +45,6 @@ public class UIController : MonoBehaviour
     float tickSize;
     float tickTimer;
 
-    //energy ui flow
-    float energyShown = 1f;
 
     [Header("Bar Colors")]
     public Color healthBarColor = new Color(0.2f, 1f, 0f);
@@ -121,19 +126,19 @@ public class UIController : MonoBehaviour
     {
         float percent = Mathf.Clamp01(stamina.CurrentEnergy / stamina.MaxEnergy);
 
-        energyShown = Mathf.Lerp(energyShown, percent, 15f * Time.deltaTime);
+        float speed = percent < energyShown ? barDownSpeed : barUpSpeed;
 
+        energyShown = Mathf.MoveTowards(energyShown, percent, speed * Time.deltaTime);
 
+        energyFill.fillAmount = energyShown * energyFullFill;
+        energyNumber.text = Mathf.CeilToInt(stamina.CurrentEnergy).ToString("000");
 
         ////booounce
         //float wave = Mathf.Abs(Mathf.Sin(Time.time * pulseSpeed * Mathf.PI));
         //float shown = Mathf.Clamp01(energyShown - wave * pulseSize);
 
         //energyFill.fillAmount = shown * energyFullFill;
-        energyFill.fillAmount = energyShown * energyFullFill;
-        energyNumber.text = Mathf.CeilToInt(stamina.CurrentEnergy).ToString("000");
 
-        energyShown = Mathf.MoveTowards(energyShown, percent, energySpeed * Time.deltaTime);
 
     }
 
