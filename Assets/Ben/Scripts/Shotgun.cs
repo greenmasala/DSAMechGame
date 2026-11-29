@@ -29,6 +29,9 @@ public class Shotgun : GunEquipment
         Ammo--;
         nextFireTime = Time.time + FireRate;
 
+        if (MuzzleFlash != null && GunModel != null)
+            Recoil();
+
         int hits = 0;
         string lastHit = "";
         for (int i = 0; i < Pellets; i++)
@@ -58,8 +61,7 @@ public class Shotgun : GunEquipment
 
         if (Physics.Raycast(ShootPoint.position, dir, out RaycastHit hit, Range))
         {
-            TrailRenderer trail = Instantiate(Trail, ShootPoint.position, Quaternion.identity);
-            StartCoroutine(SpawnTrail(trail, hit.point, hit.normal, true));
+            ShowTrail(hit.point, hit.normal, true);
 
             Entity target = hit.collider.GetComponentInParent<Entity>();
             if (target != null && target != player)
@@ -67,13 +69,19 @@ public class Shotgun : GunEquipment
                 target.TakeDamage(Damage);
                 return target;
             }
+            return null;
         }
-        else
-        {
-            TrailRenderer trail = Instantiate(Trail, ShootPoint.position, Quaternion.identity);
-            StartCoroutine(SpawnTrail(trail, ShootPoint.position + ShootPoint.forward * Range, Vector3.zero, false));
-        }
+
+        ShowTrail(ShootPoint.position + dir * Range, Vector3.zero, false);
         return null;
+    }
+
+    void ShowTrail(Vector3 endPoint, Vector3 normal, bool madeImpact)
+    {
+        if (Trail == null) return;
+        if (madeImpact && ImpactVFX == null) madeImpact = false;
+
+        StartCoroutine(SpawnTrail(ShootPoint.position, endPoint, normal, madeImpact));
     }
 
     void Log(string message)
