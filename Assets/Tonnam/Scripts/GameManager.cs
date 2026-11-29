@@ -11,6 +11,7 @@ public enum GameState
     TitleScreen = 1 << 0,
     Playing     = 1 << 1,
     GameOver    = 1 << 2,
+    PlayerWon   = 1 << 3,
 }
 
 public class GameManager : MonoBehaviour
@@ -36,7 +37,7 @@ public class GameManager : MonoBehaviour
         if (objectivesLeft <= 0)
         {
             Debug.Log($"{objectiveToDestroy} objectives destroyed! Game Over!");
-            GameOver();
+            PlayerWon();
         }
     }
 
@@ -73,6 +74,9 @@ public class GameManager : MonoBehaviour
             case GameState.GameOver:
                 GameOver();
                 break;
+            case GameState.PlayerWon:
+                PlayerWon();
+                break;
             default:
                 Debug.LogWarning("Invalid initial game state. Defaulting to TitleScreen.");
                 TitleScreen().Forget();
@@ -90,10 +94,13 @@ public class GameManager : MonoBehaviour
     public void ChangeToTitleScreen() => TitleScreen().Forget();
     public void ChangeToGameStart()   => GameStart().Forget();
     public void ChangeToGameOver()    => GameOver();
+    public void ChangeToPlayerWon()   => PlayerWon();
 
     [Button]
     private async UniTaskVoid TitleScreen()
     {
+        if (CurrentGameState == GameState.TitleScreen) return;
+
         if (SceneManager.GetActiveScene().name != titleSceneName)
         {
             await SceneManager.LoadSceneAsync(titleSceneName);
@@ -106,6 +113,8 @@ public class GameManager : MonoBehaviour
     [Button]
     private async UniTaskVoid GameStart()
     {
+        if (CurrentGameState == GameState.Playing) return;
+        
         await SceneManager.LoadSceneAsync(gameSceneName);
 
         objectivesLeft = objectiveToDestroy;
@@ -116,7 +125,18 @@ public class GameManager : MonoBehaviour
     [Button]
     private void GameOver()
     {
+        if (CurrentGameState == GameState.GameOver || CurrentGameState == GameState.PlayerWon) return;
+
         CurrentGameState = GameState.GameOver;
+        OnGameStateChanged?.Invoke(CurrentGameState);
+    }
+
+    [Button]
+    private void PlayerWon()
+    {
+        if (CurrentGameState == GameState.GameOver || CurrentGameState == GameState.PlayerWon) return;
+
+        CurrentGameState = GameState.PlayerWon;
         OnGameStateChanged?.Invoke(CurrentGameState);
     }
 

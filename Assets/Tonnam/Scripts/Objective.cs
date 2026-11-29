@@ -12,7 +12,7 @@ public class Objective : Entity
     {
         if (!isActive) return;
 
-        // GameManager.Instance.ObjectiveDestroyed();
+        GameManager.Instance.ObjectiveDestroyed();
         base.OnDead();
     }
 }

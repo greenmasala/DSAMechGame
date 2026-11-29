@@ -1,4 +1,5 @@
 using System;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class Entity : MonoBehaviour
@@ -81,5 +82,11 @@ public class Entity : MonoBehaviour
     {
         isActive = true;
         if (model != null) model.SetActive(true);
+    }
+
+    [Button("Take Damage")]
+    private void DebugTakeDamage()
+    {
+        TakeDamage(200f);
     }
 }

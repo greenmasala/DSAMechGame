@@ -10,6 +10,8 @@ public class Player : Entity
     public TextMeshProUGUI[] EquipmentAmmo;
     public TextMeshProUGUI HealthText;
 
+    private bool isDisabledInput;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -75,6 +77,11 @@ public class Player : Entity
         }
     }
 
+    public void DisableControl()
+    {
+        isDisabledInput = true;
+    }
+
     public void UpdateText(int index)
     {
         EquipmentAmmo[index].text = Weapons[index].Ammo.ToString();
@@ -87,6 +94,8 @@ public class Player : Entity
 
     void InputReceiver(bool input, int index)
     {
+        if (isDisabledInput) return;
+
         if (input)
         {
             Weapons[index].OnUse(this);
@@ -99,5 +108,12 @@ public class Player : Entity
         
             Weapons[index].gameObject.GetComponent<GunEquipment>().MuzzleFlashController(false);
         }
+    }
+
+    protected override void OnDead()
+    {
+        DisableControl();
+        GameManager.Instance.OnPlayerDie();
+        base.OnDead();
     }
 }

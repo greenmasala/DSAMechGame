@@ -28,9 +28,19 @@ public class PlayerCamera : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
+    }
+
+    private void OnEnable()
+    {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
-        Instance = this;
+    }
+
+    private void OnDisable()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     void Update()
