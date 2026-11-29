@@ -32,11 +32,18 @@ public class Player : Entity
     private void OnEnable()
     {
         OnHealthChanged += UpdateHealth;
+        PauseScreenManager.OnPauseToggled += HandlePauseToggled;
     }
 
     private void OnDisable()
     {
         OnHealthChanged -= UpdateHealth;
+        PauseScreenManager.OnPauseToggled -= HandlePauseToggled;
+    }
+
+    private void HandlePauseToggled(bool isPaused)
+    {
+        isDisabledInput = isPaused;
     }
 
     private void UpdateHealth(float hp)

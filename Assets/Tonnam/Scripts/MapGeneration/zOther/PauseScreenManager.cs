@@ -1,9 +1,12 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PauseScreenManager : MonoBehaviour
 {
     public static PauseScreenManager Instance { get; private set; }
+
+    public static event Action<bool> OnPauseToggled;
 
     [SerializeField] private GameObject pauseScreen;
     [SerializeField] private InputActionReference pauseActionReference;
@@ -36,6 +39,7 @@ public class PauseScreenManager : MonoBehaviour
         Time.timeScale = 1f; // Resume the game
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        OnPauseToggled?.Invoke(false);
     }
 
     public void QuitToTitleScreen()
@@ -57,6 +61,7 @@ public class PauseScreenManager : MonoBehaviour
             Time.timeScale = 0f; // Pause the game
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            OnPauseToggled?.Invoke(true);
         }
         else
         {
