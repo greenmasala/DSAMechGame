@@ -1,0 +1,66 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PauseScreenManager : MonoBehaviour
+{
+    public static PauseScreenManager Instance { get; private set; }
+
+    [SerializeField] private GameObject pauseScreen;
+    [SerializeField] private InputActionReference pauseActionReference;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        Instance = this;
+    }
+
+    private void OnEnable()
+    {
+        pauseActionReference.action.performed += TogglePauseScreen;
+    }
+
+    private void OnDisable()
+    {
+        pauseActionReference.action.performed -= TogglePauseScreen;
+    }
+
+    public void Resume()
+    {
+        if (pauseScreen == null) return;
+
+        pauseScreen.SetActive(false);
+        Time.timeScale = 1f; // Resume the game
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    public void QuitToTitleScreen()
+    {
+        Resume(); // Ensure the game is resumed before quitting
+        GameManager.Instance.ChangeToTitleScreen();
+    }
+
+    public void TogglePauseScreen(InputAction.CallbackContext _)
+    {
+        if (GameManager.CurrentGameState != GameState.Playing) return;
+        if (pauseScreen == null) return;
+
+        bool isActive = pauseScreen.activeSelf;
+        pauseScreen.SetActive(!isActive);
+
+        if (!isActive)
+        {
+            Time.timeScale = 0f; // Pause the game
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else
+        {
+            Resume();
+        }
+    }
+}
