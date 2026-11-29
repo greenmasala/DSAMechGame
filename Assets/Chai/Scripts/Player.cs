@@ -21,12 +21,16 @@ public class Player : Entity
         base.TakeDamage(damage * (1f - DamageReduction));
     }
 
+    private bool isDisabledInput;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         UpdateText(0);
         UpdateText(1);
         UpdateHealthText();
+
+        GameManager.Instance.OnPlayerLoaded(this);
     }
 
     // Update is called once per frame
@@ -39,11 +43,18 @@ public class Player : Entity
     private void OnEnable()
     {
         OnHealthChanged += UpdateHealth;
+        PauseScreenManager.OnPauseToggled += HandlePauseToggled;
     }
 
     private void OnDisable()
     {
         OnHealthChanged -= UpdateHealth;
+        PauseScreenManager.OnPauseToggled -= HandlePauseToggled;
+    }
+
+    private void HandlePauseToggled(bool isPaused)
+    {
+        isDisabledInput = isPaused;
     }
 
     private void UpdateHealth(float hp)
@@ -84,6 +95,11 @@ public class Player : Entity
         }
     }
 
+    public void DisableControl()
+    {
+        isDisabledInput = true;
+    }
+
     public void UpdateText(int index)
     {
         EquipmentAmmo[index].text = Weapons[index].Ammo.ToString();
@@ -96,6 +112,8 @@ public class Player : Entity
 
     void InputReceiver(bool input, int index)
     {
+        if (isDisabledInput) return;
+
         if (input)
         {
             Weapons[index].OnUse(this);
@@ -108,5 +126,12 @@ public class Player : Entity
         
             Weapons[index].gameObject.GetComponent<GunEquipment>().MuzzleFlashController(false);
         }
+    }
+
+    protected override void OnDead()
+    {
+        DisableControl();
+        GameManager.Instance.OnPlayerDie();
+        base.OnDead();
     }
 }

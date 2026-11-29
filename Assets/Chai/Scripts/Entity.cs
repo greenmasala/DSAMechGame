@@ -1,4 +1,5 @@
 using System;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class Entity : MonoBehaviour
@@ -34,6 +35,16 @@ public class Entity : MonoBehaviour
         if (hp <= 0) OnDead();
     }
 
+    public void Heal(float amount)
+    {
+        if (!isActive) return;
+
+        hp += amount;
+        if (hp > maxHP) hp = maxHP;
+
+        OnHealthChanged?.Invoke(hp);
+    }
+
     // [Ben] Made this virtual so my Jeep can blow up when it dies instead of just disappearing
     protected virtual void OnDead()
     {
@@ -50,6 +61,8 @@ public class Entity : MonoBehaviour
 
     protected virtual void LateUpdate()
     {
+        if (GameManager.CurrentGameState != GameState.Playing) return;
+
         if (MapGenerator.Instance.IsChunkLoaded(transform.position))
         {
             if (!isActive) OnLoaded();
@@ -70,5 +83,11 @@ public class Entity : MonoBehaviour
     {
         isActive = true;
         if (model != null) model.SetActive(true);
+    }
+
+    [Button("Take Damage")]
+    private void DebugTakeDamage()
+    {
+        TakeDamage(200f);
     }
 }

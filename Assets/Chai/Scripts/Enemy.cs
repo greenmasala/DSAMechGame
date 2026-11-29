@@ -22,4 +22,19 @@ public class Enemy : Entity
         base.Start();
         if (player == null) player = FindAnyObjectByType<Player>();
     }
+
+    protected virtual void OnEnable()
+    {
+        GameManager.OnGameStateChanged += HandleGameStateChanged;
+    }
+
+    protected virtual void OnDisable()
+    {
+        GameManager.OnGameStateChanged -= HandleGameStateChanged;
+    }
+
+    private void HandleGameStateChanged(GameState newState)
+    {
+        isActive = (newState == GameState.Playing);
+    }
 }

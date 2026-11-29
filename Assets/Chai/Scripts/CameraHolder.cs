@@ -6,6 +6,7 @@ public class CameraHolder : MonoBehaviour
 
     private void Update()
     {
+        if (CameraPosition == null) return;
         transform.position = CameraPosition.position;
     }
 }
