@@ -1,3 +1,4 @@
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 /// <summary>
@@ -10,6 +11,7 @@ public class RangedEnemy : Enemy
     [SerializeField] protected Bullet bulletPrefab;
     [SerializeField] protected Transform muzzle;
     [SerializeField] protected SoundType fireSound = SoundType.None;
+    public ParticleSystem MuzzleFlash;
 
     private float nextFireTime;
     private Collider playerCollider;
@@ -82,5 +84,14 @@ public class RangedEnemy : Enemy
         Gizmos.DrawWireSphere(transform.position, fireRadius);
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, attackingRange);
+    }
+
+    protected void PlayMuzzleVFX()
+    {
+        if (MuzzleFlash != null)
+        {
+            MuzzleFlash.Simulate(0.0f, true, true);
+            MuzzleFlash.Play(true);
+        }
     }
 }

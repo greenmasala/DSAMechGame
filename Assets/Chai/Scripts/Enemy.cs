@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Enemy : Entity
@@ -8,6 +9,7 @@ public class Enemy : Entity
     [SerializeField] protected Player player;
     [SerializeField] protected float attackingRange = 4f;
     [SerializeField] protected float damage = 40f;
+    public GameObject DeadVFX;
 
     // [Ben] Call this after spawning an enemy (like in EnemyManager)
     public void Initialize(Player player)
@@ -21,5 +23,11 @@ public class Enemy : Entity
     {
         base.Start();
         if (player == null) player = FindAnyObjectByType<Player>();
+    }
+
+    protected override void OnDead()
+    {
+        Instantiate(DeadVFX, transform.position, Quaternion.identity);
+        base.OnDead();
     }
 }

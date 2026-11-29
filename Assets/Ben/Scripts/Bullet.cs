@@ -19,17 +19,18 @@ public class Bullet : MonoBehaviour
     [SerializeField] private float lifetime = 4f;
 
     [Tooltip("Spawned where the bullet hits. Leave empty for none.")]
-    [SerializeField] private GameObject hitVFX;
+    public GameObject ImpactVFX;
 
+    protected Vector3 impactPoint;
     private Entity owner;
-    private float damage;
+    public float Damage;
 
     // [Ben] The class diagram says Initialize(Player). I changed it to take the shooter instead,
     // so the bullet doesn't hit the enemy that fired it, and gets the damage from that enemy.
     public void Initialize(Entity owner, float damage)
     {
         this.owner = owner;
-        this.damage = damage;
+        this.Damage = damage;
     }
 
     private void Start()
@@ -58,9 +59,9 @@ public class Bullet : MonoBehaviour
     private void Hit(RaycastHit hit)
     {
         Player player = hit.collider.GetComponentInParent<Player>();
-        if (player != null) player.TakeDamage(damage);
+        if (player != null) player.TakeDamage(Damage);
 
-        if (hitVFX != null) Instantiate(hitVFX, hit.point, Quaternion.LookRotation(hit.normal));
+        if (ImpactVFX != null) Instantiate(ImpactVFX, hit.point, Quaternion.LookRotation(hit.normal));
         Destroy(gameObject);
     }
 }

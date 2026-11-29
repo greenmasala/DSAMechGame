@@ -56,3 +56,11 @@ MonoBehaviour:
   Player: {fileID: 0}
   EquipmentSelectUI: {fileID: 0}
   SlotSelectUI: {fileID: 0}
+  SelectedEquipmentIcon: {fileID: 0}
+  SelectedEquipmentName: {fileID: 0}
+  SlotImages:
+  - {fileID: 0}
+  - {fileID: 0}
+  SlotNames:
+  - {fileID: 0}
+  - {fileID: 0}

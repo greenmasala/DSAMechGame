@@ -1117,10 +1117,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: EquipmentSelect
       objectReference: {fileID: 0}
-    - target: {fileID: 6214140822028504986, guid: 55aa5dc4b5c6d3e4cad13a68ea1dbfe6, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8709218206210297083, guid: 55aa5dc4b5c6d3e4cad13a68ea1dbfe6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1191,10 +1187,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 266867579}
     - target: {fileID: 5927263481764411891, guid: e476d67086aa09443a22e5c16ec8ff61, type: 3}
-      propertyPath: SlotNames.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5927263481764411891, guid: e476d67086aa09443a22e5c16ec8ff61, type: 3}
       propertyPath: SelectedEquipmentIcon
       value: 
       objectReference: {fileID: 1324698919}
@@ -1202,10 +1194,6 @@ PrefabInstance:
       propertyPath: SelectedEquipmentName
       value: 
       objectReference: {fileID: 1042509224}
-    - target: {fileID: 5927263481764411891, guid: e476d67086aa09443a22e5c16ec8ff61, type: 3}
-      propertyPath: SlotImages.Array.size
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 5927263481764411891, guid: e476d67086aa09443a22e5c16ec8ff61, type: 3}
       propertyPath: 'SlotNames.Array.data[0]'
       value: 
