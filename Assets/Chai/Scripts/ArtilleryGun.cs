@@ -1,6 +1,7 @@
-using System.Collections;
+    using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(AudioSource))]
 public class ArtilleryGun : GunEquipment
 {
     public GameObject AmmoObj;
@@ -13,6 +14,7 @@ public class ArtilleryGun : GunEquipment
             Recoil(2f);
             CameraShake.Shake(.35f, 1.5f);
             StartCoroutine(ShootWithDelay());
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShot3DSFX(SoundType.Artillery_Shot, GetComponent<AudioSource>());
         }
     }
 

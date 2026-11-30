@@ -45,6 +45,7 @@ public class EquipmentSelectButton : MonoBehaviour, IPointerEnterHandler, IPoint
     {
         colorTween.PlayForward();
         hoverButton.PlayForward();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonHover);
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -53,10 +54,13 @@ public class EquipmentSelectButton : MonoBehaviour, IPointerEnterHandler, IPoint
         EquipmentName.color = defTextColor;
         EquipmentDescription.color = defTextColor;
         hoverButton.PlayBackwards();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonHover);
+
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
         hoverButton.PlayBackwards();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonClick);
     }
 }

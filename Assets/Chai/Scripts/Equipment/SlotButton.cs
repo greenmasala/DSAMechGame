@@ -68,6 +68,7 @@ public class SlotButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonClick);
         SlotSelectRef.MoveSelectedEquipment(SlotMoveLocation.position, true);
         colorTween.Pause();
         EquipmentName.color = defTextColor;

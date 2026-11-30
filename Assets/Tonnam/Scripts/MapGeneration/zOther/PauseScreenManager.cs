@@ -40,6 +40,7 @@ public class PauseScreenManager : MonoBehaviour
         Cursor.visible = false;
         pauseScreen.SetActive(false);
         OnPauseToggled?.Invoke(false);
+        AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonClick);
     }
 
     public void QuitToTitleScreen()
@@ -68,6 +69,7 @@ public class PauseScreenManager : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             OnPauseToggled?.Invoke(true);
+            AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonClick);
         }
         else
         {

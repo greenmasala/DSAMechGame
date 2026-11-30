@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class TitleUI : MonoBehaviour
@@ -20,16 +21,19 @@ public class TitleUI : MonoBehaviour
         {
             return;
         }
+
         startRoutine = StartCoroutine(StartGameEvent());
     }
 
     public void QuitGame()
     {
+
         #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
-        #else 
+        #else
         Application.Quit();
         #endif
+
     }
 
     IEnumerator StartGameEvent()

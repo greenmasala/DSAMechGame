@@ -10,15 +10,19 @@ public class ArtilleryAmmo : Bullet
 
     private void OnCollisionEnter(Collision collision)
     {
-        var surroundingObjs = Physics.OverlapSphere(transform.position, radius);
-        hasExploded = true; 
+        if (hasExploded) return;
+        hasExploded = true;
+
         impactPoint = collision.GetContact(0).point;
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFXAtPosition(SoundType.Artillery_Explosion, impactPoint);
 
         if (ImpactVFX != null)
         {
             Debug.Log("done???");
             Instantiate(ImpactVFX, impactPoint, Quaternion.identity);
         }
+            
+        var surroundingObjs = Physics.OverlapSphere(transform.position, radius);
 
         foreach (var obj in surroundingObjs)
         {
@@ -36,5 +40,8 @@ public class ArtilleryAmmo : Bullet
         if (!hasExploded) return;
 
         Gizmos.DrawWireSphere(impactPoint, radius);
+
     }
 }
+
+

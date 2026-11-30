@@ -42,6 +42,16 @@ public class AudioManager : MonoBehaviour
         sfxSource.PlayOneShot(sound.clip, sound.volume);
     }
 
+    public void PlayOneShotUI(SoundType type)
+    {
+        Sound sound = soundDatabase.GetSound(type);
+
+        if (sound == null || sound.clip == null)
+            return;
+
+        uiSource.PlayOneShot(sound.clip, sound.volume);
+    }
+
     public void PlayOneShot3DSFX(SoundType type, AudioSource enemySource)
     {
         Sound sound = soundDatabase.GetSound(type);
@@ -130,10 +140,9 @@ public class AudioManager : MonoBehaviour
 
         AudioSource source = temp.AddComponent<AudioSource>();
 
-        source.volume = 1f;
         source.spatialBlend = 1f;
-        source.minDistance = 3f;
-        source.maxDistance = 20f;
+        source.minDistance = sound.minDistance;
+        source.maxDistance = sound.maxDistance;
         source.rolloffMode = AudioRolloffMode.Logarithmic;
 
         source.PlayOneShot(sound.clip, sound.volume);

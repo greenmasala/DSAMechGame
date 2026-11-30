@@ -22,5 +22,8 @@ public enum SoundType
     Shotgun_Fire,
     Tank_Move,
     Radar_Beep,
+    UI_ButtonClick,
+    Artillery_Explosion,
+    UI_ButtonHover,
 
 }

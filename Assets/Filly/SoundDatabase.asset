@@ -16,28 +16,28 @@ MonoBehaviour:
   - type: 1
     clip: {fileID: 8300000, guid: c8ce7d7d6361ada4fbf4fca0a2ba124d, type: 3}
     volume: 1
-    minDistance: 3
-    maxDistance: 20
+    minDistance: 5
+    maxDistance: 15
   - type: 3
     clip: {fileID: 8300000, guid: 4f2d0af5fbf3dbb48b970e7a16b1b04f, type: 3}
     volume: 1
     minDistance: 3
-    maxDistance: 20
+    maxDistance: 10
   - type: 4
-    clip: {fileID: 8300000, guid: 714c22bc5444df340aa9117f3170cdda, type: 3}
-    volume: 0.21
-    minDistance: 3
-    maxDistance: 20
+    clip: {fileID: 8300000, guid: eb2a89a28fc05fa4abe13ecb5c1e15cc, type: 3}
+    volume: 1
+    minDistance: 5
+    maxDistance: 15
   - type: 5
     clip: {fileID: 8300000, guid: eb2a89a28fc05fa4abe13ecb5c1e15cc, type: 3}
     volume: 0.8
-    minDistance: 3
-    maxDistance: 20
+    minDistance: 5
+    maxDistance: 15
   - type: 6
     clip: {fileID: 8300000, guid: c8ce7d7d6361ada4fbf4fca0a2ba124d, type: 3}
     volume: 1
-    minDistance: 3
-    maxDistance: 20
+    minDistance: 5
+    maxDistance: 15
   - type: 7
     clip: {fileID: 8300000, guid: b934adbca74e44043bfb98a46614737b, type: 3}
     volume: 1
@@ -70,7 +70,7 @@ MonoBehaviour:
     maxDistance: 20
   - type: 13
     clip: {fileID: 8300000, guid: abc631dad3be46e45a984c3fa849dd99, type: 3}
-    volume: 1
+    volume: 0.9
     minDistance: 3
     maxDistance: 20
   - type: 14
@@ -80,21 +80,31 @@ MonoBehaviour:
     maxDistance: 20
   - type: 15
     clip: {fileID: 8300000, guid: ef6d5646eb7ac3248be57ad3f809f29d, type: 3}
-    volume: 0.8
+    volume: 0.7
     minDistance: 3
     maxDistance: 20
-  - type: 15
-    clip: {fileID: 8300000, guid: ef6d5646eb7ac3248be57ad3f809f29d, type: 3}
+  - type: 19
+    clip: {fileID: 8300000, guid: 714c22bc5444df340aa9117f3170cdda, type: 3}
     volume: 1
-    minDistance: 3
-    maxDistance: 20
+    minDistance: 5
+    maxDistance: 15
   - type: 16
     clip: {fileID: 8300000, guid: 5ed70dfdc804ef543924d7c6c51c5061, type: 3}
     volume: 1
-    minDistance: 5
-    maxDistance: 20
+    minDistance: 3
+    maxDistance: 10
   - type: 17
     clip: {fileID: 8300000, guid: 56d774740f6a76148bcb05c8a493ad4e, type: 3}
     volume: 1
-    minDistance: 6.7
+    minDistance: 5
+    maxDistance: 15
+  - type: 18
+    clip: {fileID: 8300000, guid: 6fa4478dab939fc418d8012a71861034, type: 3}
+    volume: 1
+    minDistance: 3
+    maxDistance: 20
+  - type: 20
+    clip: {fileID: 8300000, guid: 9d0592d20f6eeea42b2ab4228c27cc25, type: 3}
+    volume: 1
+    minDistance: 3
     maxDistance: 20

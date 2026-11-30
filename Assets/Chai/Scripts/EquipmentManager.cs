@@ -33,13 +33,13 @@ public class EquipmentManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    //void Update()
-    //{
-    //    if (Input.GetKeyDown(KeyCode.P))
-    //    {
-    //        GetEquipment();
-    //    }
-    //}
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            GetEquipment();
+        }
+    }
 
     void GetEquipment()
     {
