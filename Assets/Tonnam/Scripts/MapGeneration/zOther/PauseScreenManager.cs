@@ -52,6 +52,8 @@ public class PauseScreenManager : MonoBehaviour
     public void RestartGame()
     {
         Resume(); // Ensure the game is resumed before restarting
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         GameManager.Instance.ChangeToGameStart();
     }
 

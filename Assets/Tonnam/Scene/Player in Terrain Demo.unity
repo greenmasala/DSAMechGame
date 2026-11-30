@@ -685,7 +685,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5972861310608991362, guid: ec4a1779fdb70e846bda9a5729989f5e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.37
+      value: 0.49
       objectReference: {fileID: 0}
     - target: {fileID: 5972861310608991362, guid: ec4a1779fdb70e846bda9a5729989f5e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4562,22 +4562,6 @@ PrefabInstance:
       propertyPath: stamina
       value: 
       objectReference: {fileID: 1572013562}
-    - target: {fileID: 1135997111506507066, guid: eb5d6bc2ee0932143a93a6baa848252e, type: 3}
-      propertyPath: energyBarColor.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1135997111506507066, guid: eb5d6bc2ee0932143a93a6baa848252e, type: 3}
-      propertyPath: energyBarColor.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1135997111506507066, guid: eb5d6bc2ee0932143a93a6baa848252e, type: 3}
-      propertyPath: healthBarColor.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1135997111506507066, guid: eb5d6bc2ee0932143a93a6baa848252e, type: 3}
-      propertyPath: healthBarColor.r
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3539085150859528090, guid: eb5d6bc2ee0932143a93a6baa848252e, type: 3}
       propertyPath: m_Pivot.x
       value: 0
