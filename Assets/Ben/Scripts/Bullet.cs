@@ -62,6 +62,6 @@ public class Bullet : MonoBehaviour
         if (player != null) player.TakeDamage(Damage);
 
         if (ImpactVFX != null) Instantiate(ImpactVFX, hit.point, Quaternion.LookRotation(hit.normal));
-        Destroy(gameObject);
+        //Destroy(gameObject);
     }
 }

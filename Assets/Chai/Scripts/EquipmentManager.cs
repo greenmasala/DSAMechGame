@@ -69,7 +69,7 @@ public class EquipmentManager : MonoBehaviour
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
-        Player.DisableInput(true);
+        Player.SetDisableShootInput(true);
         EquipmentSelectUI.SetActive(!EquipmentSelectUI.activeInHierarchy);
         SlotSelectUI.SetActive(false);
     }
@@ -99,7 +99,7 @@ public class EquipmentManager : MonoBehaviour
 
         ShowEquipmentSelect();
         ShowSlotSelect();
-        Player.DisableInput(false);
+        Player.SetDisableShootInput(false);
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
     }
@@ -120,7 +120,7 @@ public class EquipmentManager : MonoBehaviour
     {
         Player.AddAmmoByPercent(100);
         ShowEquipmentSelect();
-        Player.DisableInput(false);
+        Player.SetDisableShootInput(false);
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
     }

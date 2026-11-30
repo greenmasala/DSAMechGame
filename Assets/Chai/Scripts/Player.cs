@@ -10,6 +10,7 @@ public class Player : Entity
     public Equipment[] Equipments;
     public TextMeshProUGUI[] EquipmentAmmo;
     public TextMeshProUGUI HealthText;
+    public CustomPlayerController PlayerController;
 
     public float CurrentHealth => hp;
 
@@ -32,6 +33,7 @@ public class Player : Entity
         UpdateText(1);
         UpdateHealthText();
 
+        PlayerController = GetComponent<CustomPlayerController>();
         GameManager.Instance.OnPlayerLoaded(this);
     }
 
@@ -97,11 +99,6 @@ public class Player : Entity
         }
     }
 
-    public void DisableControl()
-    {
-        isDisabledInput = true;
-    }
-
     public void UpdateText(int index)
     {
         EquipmentAmmo[index].text = Equipments[index].Ammo.ToString();
@@ -135,7 +132,7 @@ public class Player : Entity
 
     protected override void OnDead()
     {
-        DisableControl();
+        SetDisableShootInput(true);
         GameManager.Instance.OnPlayerDie();
         base.OnDead();
     }
@@ -159,8 +156,20 @@ public class Player : Entity
         return ammoAmount;
     }
 
-    public void DisableInput(bool disable)
+    public void SetDisableShootInput(bool input)
     {
-        isDisabledInput = disable;
+        isDisabledInput = input;
+    }
+
+    public void SetDisableMoveInput(bool input)
+    {
+        PlayerController.DisableMovement = input;
+        PlayerCamera.Instance.DisableMouselook = input;
+    }
+
+    public void SetDisableInput(bool input)
+    {
+        SetDisableMoveInput(input);
+        SetDisableShootInput(input);
     }
 }

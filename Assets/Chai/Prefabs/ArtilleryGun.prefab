@@ -88,7 +88,7 @@ MonoBehaviour:
   ShootPoint: {fileID: 1258329164568432511}
   GunModel: {fileID: 3195015451399227070}
   MuzzleFlash: {fileID: 4803130015908794774}
-  Damage: 20
+  Damage: 50
   FireRate: 0
   Range: 0
   Power: 100

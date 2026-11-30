@@ -38,6 +38,8 @@ public class CustomPlayerController : MonoBehaviour
     Rigidbody rb;
     StaminaController stamina;
 
+    public bool DisableMovement;
+
     private void Start()
     {
         MoveSpeed = WalkSpeed;
@@ -51,8 +53,11 @@ public class CustomPlayerController : MonoBehaviour
         // ground check
         Grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.3f);
 
-        MyInput();
-        SpeedControl();
+        if (!DisableMovement)
+        {
+            MyInput();
+            SpeedControl();
+        }
 
         // handle drag
         if (Grounded)
