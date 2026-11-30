@@ -5,6 +5,7 @@ public class CameraShake : MonoBehaviour
 {
     public static CameraShake Instance;
     Tween shakeTween;
+    public Transform HUD;
     PlayerCamera holder;
 
     void Awake() => Instance = this;
@@ -22,6 +23,7 @@ public class CameraShake : MonoBehaviour
         }
 
         shakeTween = transform.DOShakePosition(duration, str);
+        //shakeTween.Join(HUD.DOShakePosition(duration, str));
     }
 
     public static void Shake(float duration, float str) => Instance.OnShake(duration, str);
