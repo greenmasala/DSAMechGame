@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 /// <summary>
 /// Suicide car-bomb enemy (Ben).
@@ -58,6 +59,11 @@ public class Jeep : Enemy
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+
+        if (GetComponent<AudioSource>() == null)
+        {
+            gameObject.AddComponent<AudioSource>();
+        }
         // Cars don't tip over or spin from bumps; we steer it ourselves.
         rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
 
@@ -70,6 +76,7 @@ public class Jeep : Enemy
             flashMaterials.Add(r.material);
             originalColors.Add(r.material.color);
         }
+
     }
 
     protected override void Update()
@@ -124,6 +131,19 @@ public class Jeep : Enemy
         float turn = Mathf.Clamp(angle, -maxTurn, maxTurn);
 
         rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, turn, 0f));
+
+        if (AudioManager.Instance != null)
+        {
+            AudioSource source = GetComponent<AudioSource>();
+
+            if (!source.isPlaying)
+            {
+                AudioManager.Instance.PlayLoop3DSFX(
+                    SoundType.Jeep_Driving,
+                    source
+                );
+            }
+        }
     }
 
     private void Arm()
@@ -150,7 +170,6 @@ public class Jeep : Enemy
         if (Time.time >= nextBeepTime)
         {
             nextBeepTime = Time.time + beepInterval;
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShotSFX(SoundType.Jeep_Beep);
         }
 
         // Light is on for the first half of each beep.
@@ -171,7 +190,9 @@ public class Jeep : Enemy
         if (state == State.Exploded) return; // only explode once (matters for chain reactions)
         state = State.Exploded;
 
-        if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShotSFX(SoundType.Jeep_Explode);
+        if (AudioManager.Instance != null) AudioManager.Instance.StopLoop3DSFX(GetComponent<AudioSource>());
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFXAtPosition(SoundType.Jeep_Explode, transform.position);
+
         if (explosionVFX != null) Instantiate(explosionVFX, transform.position, Quaternion.identity);
 
         // One Entity can have several colliders, so collect each Entity once.

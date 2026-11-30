@@ -76,6 +76,7 @@ public class CustomPlayerController : MonoBehaviour
             MoveSpeed = SprintSpeed;
             PlayerCamera.Instance.IsSprinting = true;
             stamina.UpdateStamina(.3f * Time.deltaTime);
+
         }
         else
         {
@@ -88,6 +89,7 @@ public class CustomPlayerController : MonoBehaviour
         {
             Debug.Log("Jumped");
             Jump();
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShotSFX(SoundType.Mech_Jump);
         }
 
         else if (Input.GetKey(jumpKey) && !Grounded && stamina.HasStamina(1f)) //maybe add another cond here to only prevent sprinting onhover?
@@ -99,6 +101,26 @@ public class CustomPlayerController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Q) && stamina.HasStamina(20f))
         {
             Dash();
+        }
+
+        if (AudioManager.Instance != null)
+        {
+            if (Input.GetKey(jumpKey) && !Grounded && stamina.HasStamina(1f))
+            {
+                AudioManager.Instance.PlayLoopSFX(SoundType.Mech_Hover, GetComponent<AudioSource>());
+            }
+            else if (Input.GetKey(KeyCode.LeftShift) && stamina.HasStamina(.3f) && Grounded)
+            {
+                AudioManager.Instance.PlayLoopSFX(SoundType.Mech_Boost, GetComponent<AudioSource>());
+            }
+            else if (horizontalInput != 0 && Grounded || verticalInput != 0 && Grounded)
+            {
+                AudioManager.Instance.PlayLoopSFX(SoundType.Mech_Walk, GetComponent<AudioSource>());
+            }
+            else
+            {
+                AudioManager.Instance.StopLoopSFX(GetComponent<AudioSource>());
+            }
         }
     }
 
@@ -143,6 +165,9 @@ public class CustomPlayerController : MonoBehaviour
     {
         PlayerCamera.Instance.StartDashTilt();
         CameraShake.Shake(0.5f, 0.5f);
+
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShotSFX(SoundType.Mech_Dash);
+
         StartCoroutine(DashCoroutine());
         stamina.UpdateStamina(20f);
     }
