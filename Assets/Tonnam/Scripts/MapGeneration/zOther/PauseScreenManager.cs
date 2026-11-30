@@ -35,10 +35,10 @@ public class PauseScreenManager : MonoBehaviour
     {
         if (pauseScreen == null) return;
 
-        pauseScreen.SetActive(false);
         Time.timeScale = 1f; // Resume the game
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        pauseScreen.SetActive(false);
         OnPauseToggled?.Invoke(false);
     }
 

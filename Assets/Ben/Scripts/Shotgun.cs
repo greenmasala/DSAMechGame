@@ -26,7 +26,8 @@ public class Shotgun : GunEquipment
             return;
         }
 
-        Recoil();
+        Recoil(2f);
+        CameraShake.Shake(.35f, 1.5f);
         Ammo--;
         nextFireTime = Time.time + FireRate;
 

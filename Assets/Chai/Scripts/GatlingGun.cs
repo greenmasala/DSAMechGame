@@ -35,7 +35,7 @@ public class GatlingGun : GunEquipment
             CanShoot = true;
         }
 
-        Recoil();
+        Recoil(2f);
         //OnShake(.2f, .05f);
         CameraShake.Shake(.25f, .2f);
 

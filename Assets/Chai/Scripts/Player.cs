@@ -158,4 +158,9 @@ public class Player : Entity
         int ammoAmount = (Equipments[index].MaxAmmo * percent) / 100;
         return ammoAmount;
     }
+
+    public void DisableInput(bool disable)
+    {
+        isDisabledInput = disable;
+    }
 }

@@ -10,7 +10,7 @@ public class ArtilleryGun : GunEquipment
         if (CanShoot & Ammo > 0)
         {
             //OnShake(.35f, .5f);
-            Recoil();
+            Recoil(2f);
             CameraShake.Shake(.35f, 1.5f);
             StartCoroutine(ShootWithDelay());
         }

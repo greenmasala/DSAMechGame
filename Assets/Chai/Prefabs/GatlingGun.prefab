@@ -42,6 +42,7 @@ GameObject:
   m_Component:
   - component: {fileID: 271740273592162492}
   - component: {fileID: 825606719621686785}
+  - component: {fileID: 237723818715585175}
   m_Layer: 8
   m_Name: GatlingGun
   m_TagString: Untagged
@@ -82,6 +83,7 @@ MonoBehaviour:
   Description: A reliable weapon. Spews tons of lead in a matter of seconds.
   Icon: {fileID: 21300000, guid: 6ee52ef9b625f4f4eb1ac65c1c3e7bc9, type: 3}
   Ammo: 500
+  MaxAmmo: 0
   IsUsing: 0
   InputType: 1
   ShootPoint: {fileID: 6550539396289534956}
@@ -95,6 +97,24 @@ MonoBehaviour:
   Trail: {fileID: 3032061375972148744, guid: 29e5815e75aa2da48ade1180104d1158, type: 3}
   ImpactVFX: {fileID: 100002, guid: 56bfc2f4b4a0c534c8ef3d0fd1124c44, type: 3}
   RecoilAmount: -1
+--- !u!1818360608 &237723818715585175
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8843221022471887631}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: -0.964, y: -0.9101441, z: 2.692999}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 0
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources: []
 --- !u!1001 &7211778132951931229
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -457,6 +477,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3210512438f12194d88af176c3ae884f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 3210512438f12194d88af176c3ae884f, type: 3}
+      propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 3210512438f12194d88af176c3ae884f, type: 3}

@@ -61,7 +61,7 @@ public class GunEquipment : Equipment
         );
     }
 
-    protected void Recoil()
+    protected void Recoil(float returnVal)
     {
         recoilSequence.Kill();
 
@@ -70,7 +70,7 @@ public class GunEquipment : Equipment
         //CameraShake.Shake(.25f, .2f);
         recoilSequence = DOTween.Sequence();
         recoilSequence.Append(transform.DOLocalMoveZ(RecoilAmount, .5f).SetEase(Ease.OutQuad));
-        recoilSequence.Append(transform.DOLocalMoveZ(ogAmount, 2f).SetEase(Ease.OutQuad));
+        recoilSequence.Append(transform.DOLocalMoveZ(ogAmount, returnVal).SetEase(Ease.OutQuad));
         GunModel.transform.DOShakePosition(.2f, .05f).SetEase(Ease.OutQuad);
     }
 

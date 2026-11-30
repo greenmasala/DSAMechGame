@@ -33,13 +33,13 @@ public class EquipmentManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.P))
-        {
-            GetEquipment();
-        }
-    }
+    //void Update()
+    //{
+    //    if (Input.GetKeyDown(KeyCode.P))
+    //    {
+    //        GetEquipment();
+    //    }
+    //}
 
     void GetEquipment()
     {
@@ -69,6 +69,7 @@ public class EquipmentManager : MonoBehaviour
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
+        Player.DisableInput(true);
         EquipmentSelectUI.SetActive(!EquipmentSelectUI.activeInHierarchy);
         SlotSelectUI.SetActive(false);
     }
@@ -98,6 +99,7 @@ public class EquipmentManager : MonoBehaviour
 
         ShowEquipmentSelect();
         ShowSlotSelect();
+        Player.DisableInput(false);
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
     }
@@ -118,6 +120,7 @@ public class EquipmentManager : MonoBehaviour
     {
         Player.AddAmmoByPercent(100);
         ShowEquipmentSelect();
+        Player.DisableInput(false);
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
     }
