@@ -84,9 +84,9 @@ MonoBehaviour:
     minDistance: 3
     maxDistance: 20
   - type: 19
-    clip: {fileID: 8300000, guid: 714c22bc5444df340aa9117f3170cdda, type: 3}
+    clip: {fileID: 8300000, guid: eb2a89a28fc05fa4abe13ecb5c1e15cc, type: 3}
     volume: 1
-    minDistance: 5
+    minDistance: 7.5
     maxDistance: 15
   - type: 16
     clip: {fileID: 8300000, guid: 5ed70dfdc804ef543924d7c6c51c5061, type: 3}
@@ -96,15 +96,25 @@ MonoBehaviour:
   - type: 17
     clip: {fileID: 8300000, guid: 56d774740f6a76148bcb05c8a493ad4e, type: 3}
     volume: 1
-    minDistance: 5
-    maxDistance: 15
+    minDistance: 7.5
+    maxDistance: 20
   - type: 18
     clip: {fileID: 8300000, guid: 6fa4478dab939fc418d8012a71861034, type: 3}
-    volume: 1
+    volume: 0.8
     minDistance: 3
     maxDistance: 20
   - type: 20
     clip: {fileID: 8300000, guid: 9d0592d20f6eeea42b2ab4228c27cc25, type: 3}
-    volume: 1
+    volume: 0.8
     minDistance: 3
     maxDistance: 20
+  - type: 21
+    clip: {fileID: 8300000, guid: eb2a89a28fc05fa4abe13ecb5c1e15cc, type: 3}
+    volume: 1
+    minDistance: 5
+    maxDistance: 15
+  - type: 22
+    clip: {fileID: 8300000, guid: 68c97a4512b62c54380ef77e46e8ad09, type: 3}
+    volume: 1
+    minDistance: 3
+    maxDistance: 10

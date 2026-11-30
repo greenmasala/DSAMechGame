@@ -16,8 +16,24 @@ public class AudioManager : MonoBehaviour
 
     [Header("Audio Mixer")]
     [SerializeField] private AudioMixer mainAudioMixer;
+    private const string MASTER_PARAM = "MasterVolume";
+    private const string MASTER_SAVE_KEY = "MasterVolume";
 
     private SoundType? currentLoopSound;
+
+    public void SetMasterVolume(float value)
+    {
+        value = Mathf.Clamp01(value);
+
+        float volumeDB = value <= 0.0001f
+            ? -80f
+            : Mathf.Log10(value) * 20f;
+
+        mainAudioMixer.SetFloat(MASTER_PARAM, volumeDB);
+
+        PlayerPrefs.SetFloat(MASTER_SAVE_KEY, value);
+        PlayerPrefs.Save();
+    }
 
     private void Awake()
     {
@@ -30,6 +46,18 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    private void Start()
+    {
+        LoadMasterVolume();
+    }
+
+    private void LoadMasterVolume()
+    {
+        float savedVolume = PlayerPrefs.GetFloat(MASTER_SAVE_KEY, 1f);
+
+        SetMasterVolume(savedVolume);
     }
 
     public void PlayOneShotSFX(SoundType type)
