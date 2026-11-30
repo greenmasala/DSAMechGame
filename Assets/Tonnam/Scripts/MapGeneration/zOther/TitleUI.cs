@@ -24,6 +24,11 @@ public class TitleUI : MonoBehaviour
 
         startRoutine = StartCoroutine(StartGameEvent());
     }
+    
+    public void OpenSettings()
+    {
+        AudioSettings.Instance.OpenSettings();
+    }
 
     public void QuitGame()
     {

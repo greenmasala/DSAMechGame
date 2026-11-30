@@ -49,6 +49,20 @@ public class PauseScreenManager : MonoBehaviour
         GameManager.Instance.ChangeToTitleScreen();
     }
 
+    public void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    public void OpenSettings()
+    {
+        AudioSettings.Instance.OpenSettings();
+    }
+
     public void RestartGame()
     {
         Resume(); // Ensure the game is resumed before restarting

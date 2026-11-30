@@ -4,10 +4,6 @@ using UnityEngine.Pool;
 [RequireComponent(typeof(AudioSource))]
 public class GatlingGun : GunEquipment
 {
-    float spreadFactor = 2f;
-    bool hasShot = false;
-    Ray rayForGizmo;
-
     public override void OnUse(Player player)
     {
         if (Ammo > 0)

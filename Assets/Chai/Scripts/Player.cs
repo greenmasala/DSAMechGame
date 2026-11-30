@@ -32,7 +32,7 @@ public class Player : Entity
     {
         UpdateText(0);
         UpdateText(1);
-        UpdateHealthText();
+        UpdateHealth(maxHP);
 
         PlayerController = GetComponent<CustomPlayerController>();
         GameManager.Instance.OnPlayerLoaded(this);
@@ -105,10 +105,10 @@ public class Player : Entity
         EquipmentAmmo[index].text = Equipments[index].Ammo.ToString();
     }
 
-    public void UpdateHealthText()
-    {
-        HealthText.text = hp.ToString();
-    }
+    //public void UpdateHealthText()
+    //{
+    //    HealthText.text = hp.ToString();
+    //}
 
     void InputReceiver(bool input, int index)
     {
