@@ -36,6 +36,7 @@ public class GameManager : MonoBehaviour
 
         objectivesLeft--;
         ObjectivesDestroyed++;
+        AudioManager.Instance.PlayOneShotSFX(SoundType.Object_PingSound);
         if (objectivesLeft <= 0)
         {
             Debug.Log($"{objectiveToDestroy} objectives destroyed! Game Over!");

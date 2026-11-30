@@ -23,11 +23,13 @@ public class GameOverUI : MonoBehaviour
     public void ShowGameOverScreen()
     {
         ShowScreen(Color.red, "MIA");
+        AudioManager.Instance.PlayOneShotUI(SoundType.UI_LoseSound);
     }
 
     public void ShowWinScreen()
     {
         ShowScreen(Color.green, "RESCUED");
+        AudioManager.Instance.PlayOneShotUI(SoundType.UI_WinSound);
     }
 
     public void BackToTitleScreen()

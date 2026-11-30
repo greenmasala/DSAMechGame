@@ -27,5 +27,10 @@ public enum SoundType
     UI_ButtonHover,
     Objective_Explosion,
     AmmoBox,
+    UI_SlotPopUp,
+    UI_SlotSlide,
+    Object_PingSound,
+    UI_WinSound,
+    UI_LoseSound
 
 }

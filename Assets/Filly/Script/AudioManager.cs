@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿
+using UnityEngine;
 using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
@@ -16,10 +17,15 @@ public class AudioManager : MonoBehaviour
 
     [Header("Audio Mixer")]
     [SerializeField] private AudioMixer mainAudioMixer;
+
+    [SerializeField] private AudioMixerGroup masterGroup;
+
     private const string MASTER_PARAM = "MasterVolume";
     private const string MASTER_SAVE_KEY = "MasterVolume";
 
     private SoundType? currentLoopSound;
+
+    // MASTER VOLUME
 
     public void SetMasterVolume(float value)
     {
@@ -34,6 +40,8 @@ public class AudioManager : MonoBehaviour
         PlayerPrefs.SetFloat(MASTER_SAVE_KEY, value);
         PlayerPrefs.Save();
     }
+
+
 
     private void Awake()
     {
@@ -50,21 +58,34 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
+        if (sfxSource != null)
+            sfxSource.outputAudioMixerGroup = masterGroup;
+
+        if (loopSource != null)
+            loopSource.outputAudioMixerGroup = masterGroup;
+
+        if (musicSource != null)
+            musicSource.outputAudioMixerGroup = masterGroup;
+
+        if (uiSource != null)
+            uiSource.outputAudioMixerGroup = masterGroup;
+
         LoadMasterVolume();
     }
 
     private void LoadMasterVolume()
     {
         float savedVolume = PlayerPrefs.GetFloat(MASTER_SAVE_KEY, 1f);
-
         SetMasterVolume(savedVolume);
     }
+
+    // ONE SHOT SFX
 
     public void PlayOneShotSFX(SoundType type)
     {
         Sound sound = soundDatabase.GetSound(type);
 
-        if (sound == null || sound.clip == null)
+        if (sound == null || sound.clip == null || sfxSource == null)
             return;
 
         sfxSource.PlayOneShot(sound.clip, sound.volume);
@@ -74,11 +95,13 @@ public class AudioManager : MonoBehaviour
     {
         Sound sound = soundDatabase.GetSound(type);
 
-        if (sound == null || sound.clip == null)
+        if (sound == null || sound.clip == null || uiSource == null)
             return;
 
         uiSource.PlayOneShot(sound.clip, sound.volume);
     }
+
+    // 3D ONE SHOT SFX
 
     public void PlayOneShot3DSFX(SoundType type, AudioSource enemySource)
     {
@@ -87,6 +110,8 @@ public class AudioManager : MonoBehaviour
         if (sound == null || sound.clip == null || enemySource == null)
             return;
 
+        enemySource.outputAudioMixerGroup = masterGroup;
+
         enemySource.spatialBlend = 1f;
         enemySource.rolloffMode = AudioRolloffMode.Logarithmic;
         enemySource.minDistance = sound.minDistance;
@@ -94,6 +119,8 @@ public class AudioManager : MonoBehaviour
 
         enemySource.PlayOneShot(sound.clip, sound.volume);
     }
+
+    // LOOP SFX
 
     public void PlayLoopSFX(SoundType type, AudioSource source)
     {
@@ -109,12 +136,17 @@ public class AudioManager : MonoBehaviour
             return;
 
         source.Stop();
+
+        source.outputAudioMixerGroup = masterGroup;
         source.clip = sound.clip;
         source.volume = sound.volume;
         source.loop = true;
         source.spatialBlend = 0f;
+
         source.Play();
     }
+
+    // 3D LOOP SFX
 
     public void PlayLoop3DSFX(SoundType type, AudioSource enemySource)
     {
@@ -130,6 +162,8 @@ public class AudioManager : MonoBehaviour
             return;
 
         enemySource.Stop();
+
+        enemySource.outputAudioMixerGroup = masterGroup;
         enemySource.clip = sound.clip;
         enemySource.volume = sound.volume;
         enemySource.loop = true;
@@ -137,13 +171,18 @@ public class AudioManager : MonoBehaviour
         enemySource.rolloffMode = AudioRolloffMode.Logarithmic;
         enemySource.minDistance = sound.minDistance;
         enemySource.maxDistance = sound.maxDistance;
+
         enemySource.Play();
     }
 
+    // STOP LOOP
+
     public void StopLoopSFX(AudioSource source)
     {
-        if (source.isPlaying)
-            source.Stop();
+        if (source == null)
+            return;
+
+        source.Stop();
     }
 
     public void StopLoop3DSFX(AudioSource enemySource)
@@ -155,6 +194,8 @@ public class AudioManager : MonoBehaviour
         enemySource.clip = null;
         enemySource.loop = false;
     }
+
+    // 3D SOUND AT POSITION
 
     public void PlaySFXAtPosition(SoundType type, Vector3 position)
     {
@@ -168,6 +209,7 @@ public class AudioManager : MonoBehaviour
 
         AudioSource source = temp.AddComponent<AudioSource>();
 
+        source.outputAudioMixerGroup = masterGroup;
         source.spatialBlend = 1f;
         source.minDistance = sound.minDistance;
         source.maxDistance = sound.maxDistance;
