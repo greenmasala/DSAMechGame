@@ -14,7 +14,7 @@ public class Intro : MonoBehaviour
     {
         Player = FindFirstObjectByType<Player>();
         Player.SetDisableInput(true);
-        Time.timeScale = 1f; // Pause the game
+        Time.timeScale = 0f; // Pause the game
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
@@ -36,7 +36,7 @@ public class Intro : MonoBehaviour
         Player.SetDisableInput(false);
         gameObject.GetComponent<CanvasGroup>().blocksRaycasts = false;
         Destroy(PlayerBlock);
-        //Time.timeScale = 1f;
+        Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         gameObject.GetComponent<CanvasGroup>().DOFade(0f, .4f);

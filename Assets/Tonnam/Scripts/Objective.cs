@@ -24,7 +24,7 @@ public class Objective : Entity
 
     protected override void OnDead()
     {
-        if (!isActive) return;
+        if (!isActive || isDead) return;
 
         if (AudioManager.Instance != null)
         {
@@ -33,6 +33,7 @@ public class Objective : Entity
             );
         }
 
+        Debug.Log("SHOT");
         GameManager.Instance.ObjectiveDestroyed();
         var explosion = Instantiate(DeadVFX, transform.position, Quaternion.identity);
         explosion.transform.localScale = new Vector3(4, 4, 4);

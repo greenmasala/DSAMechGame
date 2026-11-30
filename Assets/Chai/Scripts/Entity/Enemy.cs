@@ -41,6 +41,7 @@ public class Enemy : Entity
 
     protected override void OnDead()
     {
+        if (!isActive || isDead) return;
         Instantiate(DeadVFX, transform.position, Quaternion.identity);
         base.OnDead();
     }

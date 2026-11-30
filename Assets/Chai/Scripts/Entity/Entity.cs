@@ -10,6 +10,7 @@ public class Entity : MonoBehaviour
     [SerializeField] protected float moveSpeed;
     [SerializeField] protected GameObject model;
     public event Action<float> OnHealthChanged;
+    protected bool isDead;
 
     protected bool isActive;
 
@@ -49,8 +50,9 @@ public class Entity : MonoBehaviour
     // [Ben] Made this virtual so my Jeep can blow up when it dies instead of just disappearing
     protected virtual void OnDead()
     {
-        if (!isActive) return;
+        if (!isActive || isDead) return;
 
+        isDead = true;
         EntityManager.Instance.Unregister(this);
         Destroy(this.gameObject);
     }

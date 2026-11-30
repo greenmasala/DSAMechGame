@@ -59,7 +59,7 @@ MonoBehaviour:
   SprintSpeed: 20
   groundDrag: 5
   jumpForce: 10
-  HoverForce: 15
+  HoverForce: 2
   jumpCooldown: 0.25
   airMultiplier: 0.4
   dashTime: 0.25
