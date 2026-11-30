@@ -49,6 +49,8 @@ public class GameOverUI : MonoBehaviour
     {
         Time.timeScale = 1f;
         // await SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         GameManager.Instance.ChangeToGameStart();
     }
 }
