@@ -7,5 +7,6 @@ public class HealthLoot : Loot
     protected override void OnCollect(Player player)
     {
         player.Heal(healthAmount);
+        AudioManager.Instance.PlayOneShot3DSFX(SoundType.HealBox, GetComponent<AudioSource>());
     }
 }

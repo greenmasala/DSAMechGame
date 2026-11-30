@@ -31,6 +31,6 @@ public enum SoundType
     UI_SlotSlide,
     Object_PingSound,
     UI_WinSound,
-    UI_LoseSound
-
+    UI_LoseSound,
+    HealBox,
 }

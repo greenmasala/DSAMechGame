@@ -143,3 +143,8 @@ MonoBehaviour:
     volume: 1
     minDistance: 3
     maxDistance: 10
+  - type: 28
+    clip: {fileID: 8300000, guid: 5f26bdbf7b9d0dd4ba67ec9e455e9fba, type: 3}
+    volume: 1
+    minDistance: 3
+    maxDistance: 10
