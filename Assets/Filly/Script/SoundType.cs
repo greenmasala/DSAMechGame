@@ -6,9 +6,21 @@ public enum SoundType
     // delete this + Test.cs when you don't need them anymore
     TestSound,
     // [Ben] My Jeep sounds, they're silent until you put clips in the SoundDatabase
-    Jeep_Beep,
+    Jeep_Driving,
     Jeep_Explode,
     // [Ben] Tank and Turret shots, also silent until they have clips in the SoundDatabase
     Tank_Fire,
     Turret_Fire,
+    Mech_Jump,
+    Mech_Walk,
+    Mech_Boost,
+    Mech_Land,
+    Mech_Dash,
+    Mech_Hover,
+    GatlingGun_Fire,
+    LaserGun_Fire,
+    Shotgun_Fire,
+    Tank_Move,
+    Radar_Beep,
+
 }
