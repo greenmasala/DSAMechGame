@@ -76,11 +76,11 @@ public class CustomPlayerController : MonoBehaviour
         horizontalInput = Input.GetAxisRaw("Horizontal");
         verticalInput = Input.GetAxisRaw("Vertical");
 
-        if (Input.GetKey(KeyCode.LeftShift) && stamina.HasStamina(.3f)) //&& grounded removed for more consistent sprinting on terrain
+        if (Input.GetKey(KeyCode.LeftShift) && stamina.HasStamina(1f)) //&& grounded removed for more consistent sprinting on terrain
         {
             MoveSpeed = SprintSpeed;
             PlayerCamera.Instance.IsSprinting = true;
-            stamina.UpdateStamina(.3f * Time.deltaTime);
+            stamina.UpdateStamina(15f * Time.deltaTime);
 
         }
         else
@@ -100,7 +100,7 @@ public class CustomPlayerController : MonoBehaviour
         else if (Input.GetKey(jumpKey) && !Grounded && stamina.HasStamina(1f)) //maybe add another cond here to only prevent sprinting onhover?
         {
             rb.AddForce(Vector3.up * HoverForce, ForceMode.Acceleration);
-            stamina.UpdateStamina(.3f * Time.deltaTime);
+            stamina.UpdateStamina(25f * Time.deltaTime);
         }
 
         if (Input.GetKeyDown(KeyCode.Q) && stamina.HasStamina(20f))

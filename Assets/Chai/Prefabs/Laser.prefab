@@ -150,13 +150,12 @@ MonoBehaviour:
   MuzzleFlash: {fileID: 3593214657367035242}
   Damage: 50
   FireRate: 0.5
-  Range: 200
-  Power: 0
+  Range: 250
   CanShoot: 0
   Trail: {fileID: 0}
   ImpactVFX: {fileID: 0}
   RecoilAmount: -2
-  EnergyCost: 1
+  EnergyCost: 20
   Beam: {fileID: 4156602144706013725}
   BeamDuration: 0.1
   LogToConsole: 1

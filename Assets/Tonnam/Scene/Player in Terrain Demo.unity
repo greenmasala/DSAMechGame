@@ -697,7 +697,15 @@ PrefabInstance:
       objectReference: {fileID: 910299024}
     - target: {fileID: 6088079196880043186, guid: ec4a1779fdb70e846bda9a5729989f5e, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6088079196880043186, guid: ec4a1779fdb70e846bda9a5729989f5e, type: 3}
+      propertyPath: bobLimit.y
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6088079196880043186, guid: ec4a1779fdb70e846bda9a5729989f5e, type: 3}
+      propertyPath: bobExaggeration
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7254267708030958508, guid: ec4a1779fdb70e846bda9a5729989f5e, type: 3}
       propertyPath: Damage
@@ -2674,7 +2682,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1438947596594264166, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
   m_PrefabInstance: {fileID: 1572013556}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572013558}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b397750ab8b562a4d900021bef52b085, type: 3}
@@ -3402,17 +3410,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
-      propertyPath: hp
-      value: 1000
-      objectReference: {fileID: 0}
-    - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
       propertyPath: HealthText
       value: 
       objectReference: {fileID: 1261207360}
-    - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
-      propertyPath: Slots.Array.size
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
       propertyPath: 'Slots.Array.data[0]'
       value: 
@@ -3421,18 +3421,6 @@ PrefabInstance:
       propertyPath: 'Slots.Array.data[1]'
       value: 
       objectReference: {fileID: 288385413}
-    - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
-      propertyPath: Equipments.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
-      propertyPath: 'Weapons.Array.data[0]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
-      propertyPath: 'Weapons.Array.data[1]'
-      value: 
-      objectReference: {fileID: 333016764}
     - target: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
       propertyPath: 'Equipments.Array.data[0]'
       value: 
@@ -3457,10 +3445,6 @@ PrefabInstance:
       propertyPath: StaminaText
       value: 
       objectReference: {fileID: 138988004}
-    - target: {fileID: 1438947596594264166, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
-      propertyPath: CanMove
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2888572898050250689, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.4839674
@@ -3501,80 +3485,28 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5096679756626767703, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 419335191516992682, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1572013559}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
 --- !u!114 &1572013557 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 236084150692677630, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
   m_PrefabInstance: {fileID: 1572013556}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572013558}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fbb06f3d650acb64284451d307c7aee8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
---- !u!1 &1572013558 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 419335191516992682, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
-  m_PrefabInstance: {fileID: 1572013556}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1572013559
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572013558}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 85c8569c303ae47409e412f0d7f7718e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameStateChangedListener
-  stateToListenFor: 12
-  onStateChanged:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1572013557}
-        m_TargetAssemblyTypeName: Player, Assembly-CSharp
-        m_MethodName: DisableControl
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 910299024}
-        m_TargetAssemblyTypeName: CustomPlayerController, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1572013562 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1247546841928860538, guid: 1a7150340291f3141b2581904d57cd70, type: 3}
   m_PrefabInstance: {fileID: 1572013556}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572013558}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 734a86be30af95d48b207942fa6e290f, type: 3}
@@ -4562,6 +4494,14 @@ PrefabInstance:
       propertyPath: stamina
       value: 
       objectReference: {fileID: 1572013562}
+    - target: {fileID: 1135997111506507066, guid: eb5d6bc2ee0932143a93a6baa848252e, type: 3}
+      propertyPath: maxHealth
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 1533471220481321243, guid: eb5d6bc2ee0932143a93a6baa848252e, type: 3}
+      propertyPath: m_text
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 3539085150859528090, guid: eb5d6bc2ee0932143a93a6baa848252e, type: 3}
       propertyPath: m_Pivot.x
       value: 0

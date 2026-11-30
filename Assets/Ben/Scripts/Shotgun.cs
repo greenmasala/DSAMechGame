@@ -26,7 +26,7 @@ public class Shotgun : GunEquipment
             return;
         }
 
-        Recoil(1f);
+        Recoil(.3f, 2f);
         AudioManager.Instance.PlayOneShotSFX(SoundType.Shotgun_Fire);
         Ammo--;
         nextFireTime = Time.time + FireRate;

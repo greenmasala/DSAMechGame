@@ -11,7 +11,7 @@ public class ArtilleryGun : GunEquipment
         if (CanShoot & Ammo > 0)
         {
             //OnShake(.35f, .5f);
-            Recoil(2f);
+            Recoil(.5f, 2f);
             CameraShake.Shake(.35f, 1.5f);
             StartCoroutine(ShootWithDelay());
             if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShot3DSFX(SoundType.Artillery_Shot, GetComponent<AudioSource>());
