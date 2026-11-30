@@ -8,7 +8,4 @@ public class Sound
 
     [Range(0f, 1f)]
     public float volume = 1f;
-
-    public float minDistance = 6.7f;
-    public float maxDistance = 30f;
 }

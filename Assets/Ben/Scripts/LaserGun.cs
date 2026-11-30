@@ -41,8 +41,8 @@ public class LaserGun : GunEquipment
         stamina.UpdateStamina(EnergyCost);
         nextFireTime = Time.time + FireRate;
         if (MuzzleFlash != null && GunModel != null)
-            Recoil();
-        AudioManager.Instance.PlayOneShotSFX(SoundType.LaserGun_Fire);
+            Recoil(2f);
+        CameraShake.Shake(.35f, 1.5f);
         Shoot(player);
     }
 
