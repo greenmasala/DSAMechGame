@@ -39,6 +39,8 @@ public class EquipmentSelectUI : MonoBehaviour
     IEnumerator ButtonPopup()
     {
         //add sfx for the background crashing in
+        AudioManager.Instance.PlayOneShotUI(SoundType.UI_SlotSlide);
+
 
         foreach (var button in Buttons)
         {
@@ -49,6 +51,8 @@ public class EquipmentSelectUI : MonoBehaviour
             tween2.Append(rect.DOShakeAnchorPos(0.5f, 25f, 20));
 
             //add sfx here for when button pops up
+            AudioManager.Instance.PlayOneShotUI(SoundType.UI_SlotPopUp);
+
             yield return new WaitForSeconds(AnimSpeed);
         }
     }

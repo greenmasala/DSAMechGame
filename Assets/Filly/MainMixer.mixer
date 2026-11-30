@@ -63,6 +63,8 @@ AudioMixerController:
   m_EnableSuspend: 1
   m_UpdateMode: 0
   m_ExposedParameters:
+  - guid: 9839904292d040a40a005863ad7e4b53
+    name: MyExposedParam 3
   - guid: de5a50a7cf4209349aba744bef2c9cd4
     name: MyExposedParam 2
   - guid: 4f5c9c092ab7d854c8504387513e5482

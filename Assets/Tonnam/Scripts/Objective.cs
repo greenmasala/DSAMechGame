@@ -36,6 +36,9 @@ public class Objective : Entity
         GameManager.Instance.ObjectiveDestroyed();
         var explosion = Instantiate(DeadVFX, transform.position, Quaternion.identity);
         explosion.transform.localScale = new Vector3(4, 4, 4);
+
+        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFXAtPosition(SoundType.Objective_Explosion, transform.position);
+
         base.OnDead();
     }
 }
