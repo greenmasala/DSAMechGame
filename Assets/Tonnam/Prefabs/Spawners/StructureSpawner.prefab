@@ -71,3 +71,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapStructure
   model: {fileID: 0}
+  OnStructureLoadedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStructureUnloadedEvent:
+    m_PersistentCalls:
+      m_Calls: []

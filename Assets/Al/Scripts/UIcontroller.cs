@@ -144,8 +144,8 @@ public class UIController : MonoBehaviour
 
     void UpdateAmmo()
     {
-        leftAmmo.text = player.Weapons[0].Ammo.ToString().PadLeft(3, '0');
-        rightAmmo.text = player.Weapons[1].Ammo.ToString().PadLeft(3, '0');
+        leftAmmo.text = player.Equipments[0].Ammo.ToString().PadLeft(3, '0');
+        rightAmmo.text = player.Equipments[1].Ammo.ToString().PadLeft(3, '0');
     }
 
     void UpdateObjective()

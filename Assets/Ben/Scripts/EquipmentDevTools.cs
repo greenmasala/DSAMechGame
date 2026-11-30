@@ -26,9 +26,9 @@ public class EquipmentDevTools : MonoBehaviour
     void Start()
     {
         // Start the cycle from whatever is already on left mouse
-        int current = System.Array.IndexOf(LeftMouseGuns, player.Weapons[0]);
+        int current = System.Array.IndexOf(LeftMouseGuns, player.Equipments[0]);
         index = Mathf.Max(0, current);
-        Debug.Log($"[Dev] LMB = {NameOf(player.Weapons[0])}, RMB = {NameOf(player.Weapons[1])}. Press {CycleKey} to switch the LMB gun.");
+        Debug.Log($"[Dev] LMB = {NameOf(player.Equipments[0])}, RMB = {NameOf(player.Equipments[1])}. Press {CycleKey} to switch the LMB gun.");
     }
 
     void Update()
@@ -53,17 +53,17 @@ public class EquipmentDevTools : MonoBehaviour
             if (LeftMouseGuns[index] != null) break;
         }
 
-        player.Weapons[0] = LeftMouseGuns[index];
+        player.Equipments[0] = LeftMouseGuns[index];
         player.UpdateText(0);
-        Debug.Log($"[Dev] LMB switched to: {NameOf(player.Weapons[0])} ({index + 1}/{LeftMouseGuns.Length})");
+        Debug.Log($"[Dev] LMB switched to: {NameOf(player.Equipments[0])} ({index + 1}/{LeftMouseGuns.Length})");
     }
 
     void LogButton(int slot, KeyCode key, string label)
     {
-        if (player.Weapons.Length <= slot) return;
+        if (player.Equipments.Length <= slot) return;
 
-        if (Input.GetKeyDown(key)) Debug.Log($"[Dev] {label} pressed -> {NameOf(player.Weapons[slot])}");
-        if (Input.GetKeyUp(key)) Debug.Log($"[Dev] {label} released -> {NameOf(player.Weapons[slot])}");
+        if (Input.GetKeyDown(key)) Debug.Log($"[Dev] {label} pressed -> {NameOf(player.Equipments[slot])}");
+        if (Input.GetKeyUp(key)) Debug.Log($"[Dev] {label} released -> {NameOf(player.Equipments[slot])}");
     }
 
     static string NameOf(Equipment e)

@@ -117,7 +117,7 @@ public static class EquipmentTestMenu
     public static void CycleLeftWeapon()
     {
         Player player = Object.FindFirstObjectByType<Player>();
-        if (player == null || player.Weapons == null || player.Weapons.Length == 0) return;
+        if (player == null || player.Equipments == null || player.Equipments.Length == 0) return;
 
         Equipment[] options =
         {
@@ -127,7 +127,7 @@ public static class EquipmentTestMenu
             Object.FindFirstObjectByType<ArtilleryGun>(FindObjectsInactive.Include),
         };
 
-        int current = System.Array.IndexOf(options, player.Weapons[0]);
+        int current = System.Array.IndexOf(options, player.Equipments[0]);
         for (int step = 1; step <= options.Length; step++)
         {
             Equipment next = options[(current + step + options.Length) % options.Length];
@@ -291,8 +291,8 @@ public static class EquipmentTestMenu
     private static void SetWeapon(Player player, int index, Equipment equipment)
     {
         Undo.RecordObject(player, UndoName);
-        if (player.Weapons.Length <= index) System.Array.Resize(ref player.Weapons, index + 1);
-        player.Weapons[index] = equipment;
+        if (player.Equipments.Length <= index) System.Array.Resize(ref player.Equipments, index + 1);
+        player.Equipments[index] = equipment;
         if (!Application.isPlaying) PrefabUtility.RecordPrefabInstancePropertyModifications(player);
     }
 }

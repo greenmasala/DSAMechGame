@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 public class Player : Entity
 {
     public Transform[] Slots;
-    public Equipment[] Weapons;
+    public Equipment[] Equipments;
     public TextMeshProUGUI[] EquipmentAmmo;
     public TextMeshProUGUI HealthText;
 
@@ -66,7 +66,7 @@ public class Player : Entity
 
     public void UseEquipment(int index, KeyCode key)
     {
-        switch (Weapons[index].InputType)
+        switch (Equipments[index].InputType)
         {
             case EquipmentInputType.Click:
 
@@ -104,7 +104,7 @@ public class Player : Entity
 
     public void UpdateText(int index)
     {
-        EquipmentAmmo[index].text = Weapons[index].Ammo.ToString();
+        EquipmentAmmo[index].text = Equipments[index].Ammo.ToString();
     }
 
     public void UpdateHealthText()
@@ -118,17 +118,17 @@ public class Player : Entity
 
         if (input)
         {
-            Weapons[index].OnUse(this);
-            Weapons[index].IsUsing = true;
+            Equipments[index].OnUse(this);
+            Equipments[index].IsUsing = true;
             UpdateText(index);
         }
-        else if (Weapons[index].IsUsing)
+        else if (Equipments[index].IsUsing)
         {
-            Weapons[index].IsUsing = false;
+            Equipments[index].IsUsing = false;
 
             // [Ben] Chai, my ShieldEquipment isn't a GunEquipment, so GetComponent returned null here
             // and threw on release. Only guns get the muzzle flash call now.
-            if (Weapons[index] is GunEquipment gun)
+            if (Equipments[index] is GunEquipment gun)
                 gun.MuzzleFlashController(false);
         }
     }
@@ -138,5 +138,23 @@ public class Player : Entity
         DisableControl();
         GameManager.Instance.OnPlayerDie();
         base.OnDead();
+    }
+
+    public void AddAmmoByPercent(int percent)
+    {
+        for (int i = 0; i < Equipments.Length; i++)
+        {
+            {
+                Debug.Log(GetMaxAmmoPercent(i, percent));
+                Equipments[i].AddAmmo(GetMaxAmmoPercent(i, percent));
+                EquipmentAmmo[i].text = Equipments[i].Ammo.ToString();
+            }
+        }
+    }
+
+    public int GetMaxAmmoPercent(int index, int percent)
+    {
+        var ammoAmount = Equipments[index].MaxAmmo * (percent / 100);
+        return ammoAmount;
     }
 }

@@ -76,7 +76,7 @@ public static class JeepSetupMenu
             player.name = "Test Player";
             player.transform.position = new Vector3(0f, 1f, 0f);
             Player p = player.AddComponent<Player>();
-            p.Weapons = new Equipment[0];
+            p.Equipments = new Equipment[0];
             SerializedObject so = new SerializedObject(p);
             so.FindProperty("hp").floatValue = 100f;
             so.ApplyModifiedPropertiesWithoutUndo();

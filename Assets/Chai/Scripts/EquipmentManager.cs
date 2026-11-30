@@ -40,7 +40,7 @@ public class EquipmentManager : MonoBehaviour
 
     public void GetEquipment()
     {
-        EquippedEquipment = Player.Weapons; //need to fix
+        EquippedEquipment = Player.Equipments; //need to fix
         List<GameObject> availablePool = new List<GameObject>();
 
         foreach (var item in EquipmentList)
@@ -88,7 +88,7 @@ public class EquipmentManager : MonoBehaviour
         GameObject newWeapon = Instantiate(selectedEquipment, Player.Slots[index]);
         newWeapon.transform.position = Player.Slots[index].transform.position;
         //newWeapon.transform.localRotation = Quaternion.Euler(-90, 0, 0);
-        Player.Weapons[index] = newWeapon.GetComponent<Equipment>();
+        Player.Equipments[index] = newWeapon.GetComponent<Equipment>();
         Player.UpdateText(index);
 
         ShowEquipmentSelect();
