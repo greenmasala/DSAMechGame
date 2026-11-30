@@ -45,9 +45,10 @@ public class GameOverUI : MonoBehaviour
         #endif
     }
 
-    public void Restart()
+    public async void Restart()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        // await SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
+        GameManager.Instance.ChangeToGameStart();
     }
 }

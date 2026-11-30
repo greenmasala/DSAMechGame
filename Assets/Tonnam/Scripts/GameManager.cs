@@ -114,11 +114,12 @@ public class GameManager : MonoBehaviour
     [Button]
     private async UniTaskVoid GameStart()
     {
-        if (CurrentGameState == GameState.Playing) return;
+        // if (CurrentGameState == GameState.Playing) return;
         
         await SceneManager.LoadSceneAsync(gameSceneName);
 
         objectivesLeft = objectiveToDestroy;
+        ObjectivesDestroyed = 0;
         CurrentGameState = GameState.Playing;
         OnGameStateChanged?.Invoke(CurrentGameState);
     }

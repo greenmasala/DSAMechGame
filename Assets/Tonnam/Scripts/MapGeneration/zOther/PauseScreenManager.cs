@@ -48,6 +48,12 @@ public class PauseScreenManager : MonoBehaviour
         GameManager.Instance.ChangeToTitleScreen();
     }
 
+    public void RestartGame()
+    {
+        Resume(); // Ensure the game is resumed before restarting
+        GameManager.Instance.ChangeToGameStart();
+    }
+
     public void TogglePauseScreen(InputAction.CallbackContext _)
     {
         if (GameManager.CurrentGameState != GameState.Playing) return;

@@ -193,6 +193,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8815306493304461678, guid: d245e9b5614326a4fabcf43a7debe6e1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2002800434}
+    - targetCorrespondingSourceObject: {fileID: 8815306493304461678, guid: d245e9b5614326a4fabcf43a7debe6e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2002800438}
   m_SourcePrefab: {fileID: 100100000, guid: d245e9b5614326a4fabcf43a7debe6e1, type: 3}
 --- !u!1 &146545653 stripped
 GameObject:
@@ -2867,9 +2870,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1473361235}
-        m_TargetAssemblyTypeName: TitleUI, Assembly-CSharp
-        m_MethodName: QuitGame
+      - m_Target: {fileID: 224165109}
+        m_TargetAssemblyTypeName: PauseScreenManager, Assembly-CSharp
+        m_MethodName: RestartGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4471,6 +4474,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2002800438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146545653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8601f45910e60f94c96bc574a966ef1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DontDestroyOnLoad
 --- !u!1 &2014852425
 GameObject:
   m_ObjectHideFlags: 0
