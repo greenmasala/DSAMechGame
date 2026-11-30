@@ -8,6 +8,12 @@ public class TitleUI : MonoBehaviour
     public GameObject FadeBlack;
     Coroutine startRoutine;
 
+    private void Start()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
     public void StartGame()
     {
         if (startRoutine != null)

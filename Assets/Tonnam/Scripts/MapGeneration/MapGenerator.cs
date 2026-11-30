@@ -99,6 +99,7 @@ public class MapGenerator : MonoBehaviour
 
     public void SetReferencePoint(Transform newReferencePoint)
     {
+        Debug.Log($"Ref point: " + newReferencePoint);
         referencePoint = newReferencePoint;
     }
 

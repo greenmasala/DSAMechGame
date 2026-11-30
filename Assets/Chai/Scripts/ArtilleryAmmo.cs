@@ -28,7 +28,7 @@ public class ArtilleryAmmo : Bullet
             entObj.TakeDamage(Damage);
         }
 
-        //Destroy(gameObject);
+        Destroy(gameObject);
     }
 
     private void OnDrawGizmos()

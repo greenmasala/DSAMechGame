@@ -25,6 +25,7 @@ public class Entity : MonoBehaviour
 
     public virtual void TakeDamage(float damage)
     {
+        if (GameManager.CurrentGameState == GameState.GameOver && GameManager.CurrentGameState == GameState.PlayerWon) return;
         if (!isActive) return;
 
         hp -= damage;
@@ -36,6 +37,7 @@ public class Entity : MonoBehaviour
 
     public void Heal(float amount)
     {
+        if (GameManager.CurrentGameState == GameState.GameOver && GameManager.CurrentGameState == GameState.PlayerWon) return;
         if (!isActive) return;
 
         hp += amount;

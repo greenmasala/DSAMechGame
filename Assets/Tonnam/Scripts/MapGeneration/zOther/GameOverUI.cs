@@ -4,35 +4,35 @@ using UnityEngine.SceneManagement;
 public class GameOverUI : MonoBehaviour
 {
     [SerializeField] private CanvasGroup gameOverGroup;
-    [SerializeField] private CanvasGroup winGroup;
 
     private void Awake()
     {
         gameOverGroup.alpha = 0f;
         gameOverGroup.interactable = false;
         gameOverGroup.blocksRaycasts = false;
-
-        winGroup.alpha = 0f;
-        winGroup.interactable = false;
-        winGroup.blocksRaycasts = false;
     }
 
-    public void ShowGameOverScreen()
+    public void ShowScreen(Color color, string text)
     {
+        gameOverGroup.GetComponent<GameOverScreenUI>().ShowGameOver(color, text);
         gameOverGroup.alpha = 1f;
         gameOverGroup.interactable = true;
         gameOverGroup.blocksRaycasts = true;
     }
 
+    public void ShowGameOverScreen()
+    {
+        ShowScreen(Color.red, "MIA");
+    }
+
     public void ShowWinScreen()
     {
-        winGroup.alpha = 1f;
-        winGroup.interactable = true;
-        winGroup.blocksRaycasts = true;
+        ShowScreen(Color.green, "RESCUED");
     }
 
     public void BackToTitleScreen()
     {
+        Time.timeScale = 1f;
         GameManager.Instance.ChangeToTitleScreen();
     }
 
@@ -47,6 +47,7 @@ public class GameOverUI : MonoBehaviour
 
     public void Restart()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

@@ -90,6 +90,7 @@ public class GameManager : MonoBehaviour
     {
         if (CurrentGameState != GameState.Playing) return;
 
+        Debug.Log($"Player ref:" + player);
         mapGenerator.SetReferencePoint(player.transform);
     }
 
@@ -154,4 +155,10 @@ public class GameManager : MonoBehaviour
             Debug.Log($"Listener: {d.Method.Name} in {d.Target}");
         }
     }
+
+    //public void Restart()
+    //{
+    //    Time.timeScale = 1f;
+    //    SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    //}
 }

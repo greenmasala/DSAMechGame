@@ -140,7 +140,7 @@ public class Player : Entity
 
     protected override void OnDead()
     {
-        SetDisableShootInput(true);
+        SetDisableInput(true);
         GameManager.Instance.OnPlayerDie();
         base.OnDead();
     }
@@ -167,6 +167,19 @@ public class Player : Entity
     public void SetDisableShootInput(bool input)
     {
         isDisabledInput = input;
+
+        if (AudioManager.Instance != null)
+        {
+            for (int i = 0; i < Equipments.Length; i++)
+            {
+                if (Equipments[i] is GatlingGun gatling)
+                {
+                    AudioManager.Instance.StopLoop3DSFX(
+                        gatling.GetComponent<AudioSource>()
+                    );
+                }
+            }
+        }
     }
 
     public void SetDisableMoveInput(bool input)
@@ -179,5 +192,10 @@ public class Player : Entity
     {
         SetDisableMoveInput(input);
         SetDisableShootInput(input);
+    }
+
+    private void OnDestroy()
+    {
+        Debug.Log("PLAYER DESTROYED");
     }
 }
