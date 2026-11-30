@@ -14,7 +14,6 @@ public class GunEquipment : Equipment
     public float FireRate;
     protected float nextFireTime;
     public float Range; //for raycasts
-    public float Power; //for projectiles
     public bool CanShoot;
     public TrailRenderer Trail;
     public GameObject ImpactVFX;
@@ -22,7 +21,6 @@ public class GunEquipment : Equipment
     float ogAmount;
     public float RecoilAmount;
     Sequence recoilSequence;
-    Tween shakeTween;
 
     private IObjectPool<TrailRenderer> trailPool;
     private IObjectPool<GameObject> impactVFXPool;

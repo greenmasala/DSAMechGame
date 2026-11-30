@@ -38,6 +38,8 @@ public class EquipmentSelectUI : MonoBehaviour
 
     IEnumerator ButtonPopup()
     {
+        //add sfx for the background crashing in
+
         foreach (var button in Buttons)
         {
             RectTransform rect = button.GetComponent<RectTransform>();
@@ -46,6 +48,7 @@ public class EquipmentSelectUI : MonoBehaviour
             tween2.Append(rect.DOAnchorPosY(rect.anchoredPosition.y + 1000, 0.25f));
             tween2.Append(rect.DOShakeAnchorPos(0.5f, 25f, 20));
 
+            //add sfx here for when button pops up
             yield return new WaitForSeconds(AnimSpeed);
         }
     }
