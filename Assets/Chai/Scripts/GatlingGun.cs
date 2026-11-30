@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Pool;
 
+[RequireComponent(typeof(AudioSource))]
 public class GatlingGun : GunEquipment
 {
     float spreadFactor = 2f;
@@ -11,11 +12,21 @@ public class GatlingGun : GunEquipment
     {
         if (Ammo > 0)
         {
-           Shoot();
+            AudioManager.Instance.PlayLoop3DSFX(
+                SoundType.GatlingGun_Fire,
+                GetComponent<AudioSource>()
+            );
+
+            Shoot();
+        }
+        else
+        {
+            AudioManager.Instance.StopLoop3DSFX(
+                GetComponent<AudioSource>()
+            );
         }
     }
 
-    // Update is called once per frame
     void Shoot()    
     {
         if (Time.time < nextFireTime)
@@ -35,7 +46,8 @@ public class GatlingGun : GunEquipment
             CanShoot = true;
         }
 
-        Recoil(2f);
+        Recoil();
+
         //OnShake(.2f, .05f);
         CameraShake.Shake(.25f, .2f);
 

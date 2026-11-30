@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(AudioSource))]
 public class Player : Entity
 {
     public Transform[] Slots;
@@ -122,6 +123,13 @@ public class Player : Entity
         else if (Equipments[index].IsUsing)
         {
             Equipments[index].IsUsing = false;
+
+            if (Equipments[index] is GatlingGun gatling)
+            {
+                AudioManager.Instance.StopLoop3DSFX(
+                    gatling.GetComponent<AudioSource>()
+                );
+            }
 
             // [Ben] Chai, my ShieldEquipment isn't a GunEquipment, so GetComponent returned null here
             // and threw on release. Only guns get the muzzle flash call now.

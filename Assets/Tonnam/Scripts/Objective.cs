@@ -1,9 +1,22 @@
 using UnityEngine;
 
+[RequireComponent(typeof(AudioSource))]
 public class Objective : Entity
 {
     public GameObject DeadVFX;
     [ContextMenu("Destroy Objective")]
+
+    private void Start()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayLoop3DSFX(
+                SoundType.Radar_Beep,
+                GetComponent<AudioSource>()
+            );
+        }
+    }
+
     private void DestroySelf()
     {
         TakeDamage(hp);
@@ -12,6 +25,13 @@ public class Objective : Entity
     protected override void OnDead()
     {
         if (!isActive) return;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopLoop3DSFX(
+                GetComponent<AudioSource>()
+            );
+        }
 
         GameManager.Instance.ObjectiveDestroyed();
         var explosion = Instantiate(DeadVFX, transform.position, Quaternion.identity);

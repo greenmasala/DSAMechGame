@@ -78,6 +78,19 @@ public class Tank : RangedEnemy
         Vector3 forward = bottom != null ? bottom.forward : transform.forward;
         Vector3 velocity = forward * currentSpeed;
         rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
+
+        if (AudioManager.Instance != null)
+        {
+            if (Mathf.Abs(currentSpeed) > 0.1f)
+            {
+                AudioManager.Instance.PlayLoop3DSFX(SoundType.Tank_Move, GetComponent<AudioSource>());
+            }
+            else
+            {
+                AudioManager.Instance.StopLoop3DSFX(GetComponent<AudioSource>());
+            }
+        }
+
     }
 
     // Turns the Bottom toward the player and returns how fast to drive:
@@ -151,6 +164,7 @@ public class Tank : RangedEnemy
     protected override Vector3 AimPoint()
     {
         PlayMuzzleVFX();
+        AudioManager.Instance.PlayOneShot3DSFX(SoundType.Tank_Fire, GetComponent<AudioSource>());
         return aimTarget;
     }
 
