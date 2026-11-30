@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(AudioSource))]
 public class HealthLoot : Loot
 {
     [SerializeField] private int healthAmount = 50;

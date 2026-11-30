@@ -24,8 +24,10 @@ public class GameOverScreenUI : MonoBehaviour
     {
         yield return new WaitForSecondsRealtime(1f);
         Status.SetActive(true);
+        AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonClick);
         yield return new WaitForSecondsRealtime(.5f);
         StatusText.SetActive(true);
+        AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonClick);
         yield return new WaitForSecondsRealtime(.5f);
         StatusParent.GetComponent<RectTransform>().DOAnchorPosY(StatusParent.GetComponent<RectTransform>().anchoredPosition.x + 170, .3f).SetUpdate(true);
         Buttons.SetActive(true);
