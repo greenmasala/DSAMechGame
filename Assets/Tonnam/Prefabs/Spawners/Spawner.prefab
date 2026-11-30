@@ -52,6 +52,9 @@ MonoBehaviour:
   config:
     SpawnType: 0
     Offset: {x: 0, y: 0, z: 0}
+    SpawnLayer:
+      serializedVersion: 2
+      m_Bits: 4294967295
     SpawnRadius: 5
     RandomizeRotation: 0
     MinRotation: {x: 0, y: 0, z: 0}
@@ -72,3 +75,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapStructure
   model: {fileID: 0}
+  OnStructureLoadedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStructureUnloadedEvent:
+    m_PersistentCalls:
+      m_Calls: []

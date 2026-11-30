@@ -50,6 +50,9 @@ MonoBehaviour:
   config:
     SpawnType: 1
     Offset: {x: 0, y: 0, z: 0}
+    SpawnLayer:
+      serializedVersion: 2
+      m_Bits: 64
     SpawnRadius: 0
     RandomizeRotation: 1
     MinRotation: {x: 0, y: 0, z: 0}

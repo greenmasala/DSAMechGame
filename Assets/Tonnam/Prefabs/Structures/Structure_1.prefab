@@ -45,7 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef210ed213706184b9cfdd56a3669859, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapStructure
+  boundingBox: {fileID: 1737913712155813465}
   model: {fileID: 2422626785352293423}
+  priority: 0
   OnStructureLoadedEvent:
     m_PersistentCalls:
       m_Calls: []
