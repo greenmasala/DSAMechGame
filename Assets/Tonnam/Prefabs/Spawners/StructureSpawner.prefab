@@ -48,9 +48,11 @@ MonoBehaviour:
   prefabs:
   - {fileID: 564768570340848763, guid: 1c054a40fa5917f489927c6921885f52, type: 3}
   - {fileID: 3983343341208667395, guid: 02d3bea80eedfe449b2032a2b7374899, type: 3}
+  - {fileID: 3983343341208667395, guid: 703df896cf399b6419190cff483141be, type: 3}
+  - {fileID: 3983343341208667395, guid: 2672a13a9856f4c459264ad0204aae5e, type: 3}
   config:
     SpawnType: 0
-    Offset: {x: 0, y: -5, z: 0}
+    Offset: {x: 0, y: -7, z: 0}
     SpawnRadius: 0
     RandomizeRotation: 1
     MinRotation: {x: 0, y: 0, z: 0}

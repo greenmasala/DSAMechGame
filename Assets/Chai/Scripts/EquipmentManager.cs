@@ -23,6 +23,9 @@ public class EquipmentManager : MonoBehaviour
     public Image[] SlotImages;
     public TextMeshProUGUI[] SlotNames;
 
+    public static EquipmentManager Instance;
+
+    void Awake() => Instance = this;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -38,7 +41,7 @@ public class EquipmentManager : MonoBehaviour
         }
     }
 
-    public void GetEquipment()
+    void GetEquipment()
     {
         EquippedEquipment = Player.Equipments; //need to fix
         List<GameObject> availablePool = new List<GameObject>();
@@ -58,6 +61,8 @@ public class EquipmentManager : MonoBehaviour
 
         ShowEquipmentSelect();
     }
+
+    public static void EquipmentSelectPopup() => Instance.GetEquipment();
 
     public void ShowEquipmentSelect()
     {
@@ -107,5 +112,13 @@ public class EquipmentManager : MonoBehaviour
             SlotImages[i].sprite = EquippedEquipment[i].Icon;
             SlotNames[i].text = EquippedEquipment[i].Name;
         }
+    }
+
+    public void RefillAmmo()
+    {
+        Player.AddAmmoByPercent(100);
+        ShowEquipmentSelect();
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
     }
 }

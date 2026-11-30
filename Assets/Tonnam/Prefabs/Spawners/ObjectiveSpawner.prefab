@@ -49,11 +49,11 @@ MonoBehaviour:
   - {fileID: 8556435112006314053, guid: c92e158afc249a246bacbaa057c9c74e, type: 3}
   config:
     SpawnType: 1
-    Offset: {x: 0, y: 5, z: 0}
+    Offset: {x: 0, y: 0, z: 0}
     SpawnRadius: 0
     RandomizeRotation: 1
     MinRotation: {x: 0, y: 0, z: 0}
-    MaxRotation: {x: 359, y: 359, z: 359}
+    MaxRotation: {x: 0, y: 359, z: 0}
   activateOnStart: 1
   startPositionY: 300
   raycastDistance: 500
@@ -70,3 +70,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapStructure
   model: {fileID: 0}
+  OnStructureLoadedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStructureUnloadedEvent:
+    m_PersistentCalls:
+      m_Calls: []

@@ -8,6 +8,7 @@ public class GunEquipment : Equipment
 {
     public Transform ShootPoint;
     public GameObject GunModel;
+    Vector3 ogGunModelPos; 
     public GameObject MuzzleFlash;
     public float Damage;
     public float FireRate;
@@ -18,7 +19,7 @@ public class GunEquipment : Equipment
     public TrailRenderer Trail;
     public GameObject ImpactVFX;
 
-    float normalAmount;
+    float ogAmount;
     public float RecoilAmount;
     Sequence recoilSequence;
     Tween shakeTween;
@@ -28,7 +29,8 @@ public class GunEquipment : Equipment
 
     private void Awake()
     {
-        normalAmount = transform.localPosition.z;
+        ogAmount = transform.localPosition.z;
+        ogGunModelPos = GunModel.transform.localPosition;
         CanShoot = true;
         ShootPoint = transform.Find("ShootPoint");
         Debug.Log($"{Name} shootpoint: {ShootPoint.name}");
@@ -68,7 +70,7 @@ public class GunEquipment : Equipment
         //CameraShake.Shake(.25f, .2f);
         recoilSequence = DOTween.Sequence();
         recoilSequence.Append(transform.DOLocalMoveZ(RecoilAmount, .5f).SetEase(Ease.OutQuad));
-        recoilSequence.Append(transform.DOLocalMoveZ(normalAmount, 2f).SetEase(Ease.OutQuad));
+        recoilSequence.Append(transform.DOLocalMoveZ(ogAmount, 2f).SetEase(Ease.OutQuad));
         GunModel.transform.DOShakePosition(.2f, .05f).SetEase(Ease.OutQuad);
     }
 
@@ -95,6 +97,7 @@ public class GunEquipment : Equipment
             {
                 MuzzleFlash.GetComponent<ParticleSystem>().Stop();
             }
+            GunModel.transform.DOLocalMove(ogGunModelPos, .2f);
         }
     }
 

@@ -21,6 +21,6 @@ public class Equipment : MonoBehaviour
 
     public void AddAmmo(int amount)
     {
-        Ammo += amount;
+        Ammo = Mathf.Clamp(Ammo + amount, 0, MaxAmmo); 
     }
 }

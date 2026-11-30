@@ -22,7 +22,7 @@ public class EquipmentRetract : MonoBehaviour
 
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, checkDistance, wallLayers, QueryTriggerInteraction.Ignore))
         {
-            Debug.Log($"Hit {hit.collider.name} at {hit.distance}m");
+            //Debug.Log($"Hit {hit.collider.name} at {hit.distance}m");
             float penetration = Mathf.Clamp01(1f - (hit.distance / checkDistance));
             targetPos = ogPos - Vector3.forward * (penetration * maxRetract);
             targetPos = new Vector3(transform.localPosition.x, transform.localPosition.y, transform.localPosition.z + targetPos.z);

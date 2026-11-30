@@ -145,7 +145,7 @@ public class Player : Entity
         for (int i = 0; i < Equipments.Length; i++)
         {
             {
-                Debug.Log(GetMaxAmmoPercent(i, percent));
+                Debug.Log($"Ammo added: {GetMaxAmmoPercent(i, percent)}");
                 Equipments[i].AddAmmo(GetMaxAmmoPercent(i, percent));
                 EquipmentAmmo[i].text = Equipments[i].Ammo.ToString();
             }
@@ -154,7 +154,8 @@ public class Player : Entity
 
     public int GetMaxAmmoPercent(int index, int percent)
     {
-        var ammoAmount = Equipments[index].MaxAmmo * (percent / 100);
+        Debug.Log(Equipments[index].MaxAmmo);
+        int ammoAmount = (Equipments[index].MaxAmmo * percent) / 100;
         return ammoAmount;
     }
 }

@@ -138,10 +138,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5e77e7a62885f64585b06236392e84a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaserGun
-  Name: Laser Gun
+  Name: Railgun
   Description: Powerful long range weapon using the mech's energy reserves.
   Icon: {fileID: 21300000, guid: 88798db2aa74978418490a74de94278f, type: 3}
   Ammo: 0
+  MaxAmmo: 0
   IsUsing: 0
   InputType: 0
   ShootPoint: {fileID: 0}
