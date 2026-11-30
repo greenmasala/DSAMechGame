@@ -94,7 +94,7 @@ public class MapGenerator : MonoBehaviour
 
     public void InitializeForTitleScreen()
     {
-        Initialize(1337);
+        Initialize(67676767);
     }
 
     public void SetReferencePoint(Transform newReferencePoint)
@@ -228,10 +228,12 @@ public class MapGenerator : MonoBehaviour
 
     private void Update()
     {
+        #if UNITY_EDITOR
         if (useInspectorCameraAsReferencePoint)
         {
             referencePoint = UnityEditor.SceneView.lastActiveSceneView.camera.transform;
         }
+        #endif
 
         if (referencePoint == null) return;
 

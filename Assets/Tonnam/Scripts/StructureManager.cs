@@ -24,6 +24,8 @@ public class StructureManager : MonoBehaviour
     {
         foreach (var chunkPos in chunks)
         {
+            // avoid spawning in spawn chunk
+            if (chunkPos.x == 0 && chunkPos.y == 0) continue;
             Populate(chunkPos);
         }
     }
