@@ -14,7 +14,7 @@ public class Intro : MonoBehaviour
     {
         Player = FindFirstObjectByType<Player>();
         Player.SetDisableInput(true);
-        //Time.timeScale = 0f; // Pause the game
+        Time.timeScale = 1f; // Pause the game
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
