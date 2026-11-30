@@ -6,18 +6,15 @@ public class ButtonHoverSFX : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public void OnPointerClick(PointerEventData eventData)
     {
         AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonClick);
-
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
         AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonClick);
-
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonClick);
-
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayOneShotUI(SoundType.UI_ButtonHover);
     }
 }

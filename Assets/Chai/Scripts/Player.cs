@@ -36,6 +36,7 @@ public class Player : Entity
 
         PlayerController = GetComponent<CustomPlayerController>();
         GameManager.Instance.OnPlayerLoaded(this);
+        SetDisableInput(true);
     }
 
     // Update is called once per frame

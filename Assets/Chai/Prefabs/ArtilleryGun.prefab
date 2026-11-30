@@ -42,6 +42,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3462094653991705547}
   - component: {fileID: 5781304694757366968}
+  - component: {fileID: 6437342959563864700}
   m_Layer: 8
   m_Name: ArtilleryGun
   m_TagString: Untagged
@@ -81,22 +82,118 @@ MonoBehaviour:
   Name: Artillery Gun
   Description: Fires powerful artillery shots that explode on impact.
   Icon: {fileID: 21300000, guid: 7eac531581f2e6640bd679a19dae7334, type: 3}
-  Ammo: 10
+  Ammo: 20
   MaxAmmo: 0
   IsUsing: 0
   InputType: 0
   ShootPoint: {fileID: 1258329164568432511}
   GunModel: {fileID: 3195015451399227070}
   MuzzleFlash: {fileID: 4803130015908794774}
-  Damage: 50
+  Damage: 80
   FireRate: 0
   Range: 0
-  Power: 100
   CanShoot: 0
   Trail: {fileID: 0}
   ImpactVFX: {fileID: 100010, guid: d609d5ebc845aca409f72e9c6a56dc60, type: 3}
   RecoilAmount: -2
   AmmoObj: {fileID: 5108778016826953385, guid: 35f1ab074d5fca145b267d45cf7d3b57, type: 3}
+--- !u!82 &6437342959563864700
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8566596107610119190}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &2348504549670796271
 PrefabInstance:
   m_ObjectHideFlags: 0

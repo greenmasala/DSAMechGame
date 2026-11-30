@@ -12,7 +12,7 @@ public class UIController : MonoBehaviour
     public Image healthFill;
     public Image healthDamage;     
     public TMP_Text healthNumber;
-    public float maxHealth = 1000f;
+    public float maxHealth = 200f;
     public float healthFullFill = 0.8f;
 
     [Header("Energy")]
